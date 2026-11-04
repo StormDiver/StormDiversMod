@@ -163,6 +163,11 @@ Mods: {
 				FriendlyName: На что вы надеялись?
 				Description: Попытайтесь защититься от удара с надетой стеклянной бронёй.
 			}
+
+			AchievementNoU: {
+				FriendlyName: Нет, ты!
+				Description: Отразите снаряд противника с помощью вращающегося оружия.
+			}
 		}
 
 		MunchiesSupport.ZephyrFeather: Бросьте [i:1516], [i:1517], [i:1518], или [i:1519] в Мерцание
@@ -618,8 +623,8 @@ Mods: {
 			}
 
 			SpikedDebuff: {
-				// DisplayName: Spiked
-				// Description: Sharp spikes are embedded in you
+				DisplayName: Шипованный
+				Description: В вас вживлены острые шипы.
 			}
 		}
 
@@ -2155,12 +2160,12 @@ Mods: {
 			}
 
 			FishingRodDerplingGold: {
-				// DisplayName: Golden Derpling Fishing Rod
-				/* Tooltip:
+				DisplayName: Золотая удочка Дерплинга
+				Tooltip:
 					'''
-					Casts 3 lines at once
-					'For when 45% power isn't enough'
-					''' */
+					Выводит 3 строки одновременно
+					«На тот случай, когда 45% мощности недостаточно»
+					'''
 			}
 
 			FishingRodLunar: {
@@ -2778,7 +2783,11 @@ Mods: {
 
 			FlailLocker: {
 				DisplayName: Замок на цепи
-				Tooltip: Последний замок...
+				Tooltip:
+					'''
+					Мяч можно зафиксировать на месте после броска, что немного увеличивает дальность его поражения.
+					Удерживайте правую кнопку мыши, чтобы свободно вращать цеп в зависимости от вашей инерции.
+					'''
 			}
 
 			FrostLauncher: {
@@ -4115,52 +4124,52 @@ Mods: {
 			}
 
 			PainTicket: {
-				// DisplayName: Pain Ticket
-				/* Tooltip:
+				DisplayName: Билет боли
+				Tooltip:
 					'''
-					Right click to pull
-					You'll have a 1 in 90 chance to get a 50% chance at pulling the Legendary Golden Pain Mask [i:StormDiversMod/TheGoldenPainMask], has a hard pity of 90
-					- Failing the 50% chance, you'll get a regular pain mask but your next Golden Pain is guaranteed
-					Failing that, you'll have a 1 in 10 chance to pull an uncommon item, has a hard pity of 10
-					Failing all the above, you'll get a common item
-					-- Pity count --
+					Щелкните правой кнопкой мыши, чтобы вытащить
+					У вас есть шанс 1 к 90 получить 50% шанс вытащить Легендарную Золотую Маску Боли [i:StormDiversMod/TheGoldenPainMask], гарантированный шанс 90
+					— Если 50% шанс не сработает, вы получите обычную маску Боли, но следующая Золотая Маска Боли гарантирована
+					Если и это не сработает, у вас есть шанс 1 к 10 вытащить редкий предмет, гарантированный шанс 10
+					Если все вышеперечисленное не сработает, вы получите обычный предмет
+					-- Количество жалостей --
 					Golden Pain
 					Guaranteed
 					Uncommon Count
-					''' */
+					'''
 			}
 
 			TheGoldenPainMask: {
-				// DisplayName: Golden Pain Mask
-				// Tooltip: ""
+				DisplayName: Золотая маска боли
+				Tooltip: ""
 			}
 
 			PainCoin: {
-				// DisplayName: Pain Token
-				/* Tooltip:
+				DisplayName: Жетон боли
+				Tooltip:
 					'''
-					Used to craft Pain Tickets
-					-- Current cooldowns --
+					Используется для создания билетов боли
+					- Текущие периоды восстановления --
 					Enemy Drop
 					Enemy Drop Cooldown
 					Boss Drop
 					Boss Drop Cooldown
-					''' */
+					'''
 			}
 
 			Wrangler: {
-				// DisplayName: Remote Sentry Controller
-				/* Tooltip:
+				DisplayName: Дистанционный контроллер охраны
+				Tooltip:
 					'''
-					Can be used to manually aim and fire all placed sentries within range, modded sentries will have increased targetting range
-					When used as an item:
-						Overclocks sentries making them fire 3 times as fast, "AoE" sentires will hit 3 times as fast
-					When equipped as an accessory:
-						Sentries will automatically fire at the cursor when in range
-						Increases maximum sentries by 1
-					Minions and other auto-aiming items can also be manually aimed, but do not get overclocked
-					Cannot be used as an item if one is already equipped
-					''' */
+					Можно использовать для ручного наведения и стрельбы по всем установленным турелям в пределах досягаемости; модифицированные турели будут иметь увеличенную дальность прицеливания.
+					При использовании в качестве предмета:
+					Ускоряет стрельбу турелей, увеличивая скорость стрельбы в 3 раза; турели с эффектом «AoE» будут поражать цели в 3 раза быстрее.
+					При экипировке в качестве аксессуара:
+					Турели будут автоматически стрелять по курсору, находясь в пределах досягаемости.
+					Увеличивает максимальное количество турелей на 1.
+					Миньоны и другие предметы с автоматическим прицеливанием также могут быть наведены вручную, но не ускоряются.
+					Не может быть использован в качестве предмета, если он уже экипирован.
+					'''
 			}
 		}
 
@@ -4234,7 +4243,7 @@ Mods: {
 			SnowmanBomb.DisplayName: Снеговик-бомбардир
 			ThePainBoss.DisplayName: Высшая боль
 			HellSkull.DisplayName: Адский череп
-			// XSentryTarget.DisplayName: Sentry Target
+			XSentryTarget.DisplayName: Цель турели
 		}
 
 		Projectiles: {
@@ -4527,7 +4536,7 @@ Mods: {
 			OilCanProj.DisplayName: Oil Blob
 			BobberCoral.DisplayName: Coral Bobber
 			BobberDerpling.DisplayName: Derpling Bobber
-			// BobberDerplingGold.DisplayName: Golden Derpling Bobber
+			BobberDerplingGold.DisplayName: Golden Derpling Bobber
 			BobberLunar.DisplayName: Lunar Bobber
 			DerpChainProj.DisplayName: Derpling Chainsaw
 			DerpDrillProj.DisplayName: Derpling Drill
@@ -4567,6 +4576,7 @@ Mods: {
 			ExplosionChloroProj.DisplayName: Chlorophyte Explosion
 			MineBombProj.DisplayName: Sticky Mine
 			FlailLockerProj.DisplayName: The Flail Locker Ball
+			FlailLockerProj2.DisplayName: The Flail Locker Ball
 			LizardArmourProj.DisplayName: Lihzarhd Drone
 			BazookaProj.DisplayName: Scavenger's Bazooka Held
 			BazookaProj2.DisplayName: Bazooka Missile
@@ -4638,7 +4648,6 @@ Mods: {
 			VoidProj.DisplayName: Giant Void
 			VoidProj2.DisplayName: Void Proj2
 			VoidSuitcaseProj.DisplayName: Cunning Void Suitcase
-			// MeteorBowArrowProj.DisplayName: Meteor Bow Arrow Proj
 		}
 
 		Tiles: {
@@ -4673,7 +4682,7 @@ Mods: {
 			SnowmanBombBannerPlaced.MapEntry: Старое знамя!
 			PainMusicBoxPlaced.MapEntry: Музыкальная шкатулка
 			TheGoodBoyPlaced.MapEntry: Картина
-			// VortexiaPaintingPlaced.MapEntry: Painting
+			VortexiaPaintingPlaced.MapEntry: Рисование
 			MusicBoxAridPlaced.MapEntry: Музыкальная шкатулка
 			MusicBoxStormPlaced.MapEntry: Музыкальная шкатулка
 			MusicBoxUltimatePlaced.MapEntry: Музыкальная шкатулка
@@ -4717,7 +4726,7 @@ Mods: {
 					EnemyMisc: Другое: враги
 					EnemySpawning: Появление врагов
 					GenMisc: Другое
-					// AprilFools: April Fools Events
+					AprilFools: Мероприятия на 1 апреля
 				}
 
 				PreventBossStorm: {
@@ -4761,13 +4770,13 @@ Mods: {
 				}
 
 				AFTouchGrass: {
-					// Tooltip: Allows you to craft the Special Grass Seed to activate Touch Grass Mode, disable this config to deactivate Touch Grass Mode in your world
-					// Label: (2025) Touch Grass Mode (Very Unbalanced and not playtested)
+					Tooltip: Позволяет создать особое семя травы для активации режима «Прикосновение к траве». Отключите эту настройку, чтобы деактивировать режим «Прикосновение к траве» в вашем мире.
+					Label: (2025) Режим «Прикосновение к траве» (очень несбалансированный и не тестировался в игре)
 				}
 
 				AFGacha: {
-					// Tooltip: This will make the Gacha Pain Tokens drop and generate in chests, allowing you to pull for the Golden Pain Mask, pity count and cooldowns won't reset if disabled
-					// Label: (2026) Golden Pain Mask Gacha System
+					Tooltip: Это позволит получать и генерировать жетоны Gacha Pain Tokens в сундуках, что даст вам возможность попытать удачу и получить Золотую маску Pain Mask. При отключении этой функции счетчик гарантированного получения и время восстановления не будут сбрасываться.
+					Label: (2026) Система гача «Золотая маска боли»
 				}
 			}
 		}

@@ -216,8 +216,15 @@ namespace StormDiversMod.Items.Tools
                     if (player.GetModPlayer<MiscFeatures>().sentryControl && Vector2.Distance(projectile.Center, Main.MouseWorld) <= controlrange && (Collision.CanHitLine(projectile.Center, 1, 1, Main.MouseWorld, 0, 0)))//FUNI idea
                     {
                         if (!player.GetModPlayer<MiscFeatures>().wrangler)
+                        {
                             projectile.extraUpdates = 2;
-
+                            if (Main.rand.Next(5) == 0)
+                            {
+                                int dust = Dust.NewDust(new Vector2(projectile.Center.X - 15, projectile.Center.Y - 2), 30, 2, 182, 0, -3, 100, default, 1f);
+                                Main.dust[dust].noGravity = true;
+                                Main.dust[dust].velocity *= 0.75f;
+                            }
+                        }
                         /*for (int i = 0; i < 10; i++)
                         {
                             double deg = Main.rand.Next(0, 360); //The degrees
@@ -233,13 +240,6 @@ namespace StormDiversMod.Items.Tools
                                 dust.velocity *= 0;
                             }
                         }*/
-                        if (!player.GetModPlayer<MiscFeatures>().wrangler)
-                            if (Main.rand.Next(5) == 0)
-                            {
-                                int dust = Dust.NewDust(new Vector2(projectile.Center.X - 15, projectile.Center.Y - 2), 30, 2, 182, 0, -3, 100, default, 1f);
-                                Main.dust[dust].noGravity = true;
-                                Main.dust[dust].velocity *= 0.75f;
-                            }
                     }
                     else
                     {
@@ -251,14 +251,15 @@ namespace StormDiversMod.Items.Tools
                     if (player.GetModPlayer<MiscFeatures>().sentryControl && Vector2.Distance(new Vector2(projectile.Center.X, projectile.Center.Y - 5), Main.MouseWorld) <= controlrange && (Collision.CanHitLine(new Vector2(projectile.Center.X, projectile.Center.Y - 5), 1, 1, Main.MouseWorld, 0, 0)))//FUNI idea
                     {
                         if (!player.GetModPlayer<MiscFeatures>().wrangler)
-                        projectile.extraUpdates = 2;
-                        if (!player.GetModPlayer<MiscFeatures>().wrangler)
+                        {
+                            projectile.extraUpdates = 2;
                             if (Main.rand.Next(5) == 0)
                             {
                                 int dust = Dust.NewDust(new Vector2(projectile.Center.X - 15, projectile.Center.Y - 2), 30, 2, 182, 0, -3, 100, default, 1f);
                                 Main.dust[dust].noGravity = true;
                                 Main.dust[dust].velocity *= 0.75f;
                             }
+                        }
                     }
                     else
                         projectile.extraUpdates = 0;

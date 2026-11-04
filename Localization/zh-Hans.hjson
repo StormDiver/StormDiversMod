@@ -115,7 +115,7 @@ Mods: {
 			}
 
 			AchievementHeartSteal: {
-				// FriendlyName: You Stole my Heart
+				FriendlyName: 你偷走了我的心
 				Description: 用生命徽章夺取普通敌人的生命
 			}
 
@@ -162,6 +162,11 @@ Mods: {
 			AchievementGlassShatter: {
 				FriendlyName: 你觉得会发生什么？
 				Description: 试图用一块玻璃盔甲保护自己，结果它立刻就碎了。
+			}
+
+			AchievementNoU: {
+				FriendlyName: 不，你！
+				Description: 使用旋转武器反射敌人的投射物
 			}
 		}
 
@@ -618,8 +623,8 @@ Mods: {
 			}
 
 			SpikedDebuff: {
-				// DisplayName: Spiked
-				// Description: Sharp spikes are embedded in you
+				DisplayName: 加料
+				Description: 你身上嵌着尖锐的刺。
 			}
 		}
 
@@ -2145,12 +2150,12 @@ Mods: {
 			}
 
 			FishingRodDerplingGold: {
-				// DisplayName: Golden Derpling Fishing Rod
-				/* Tooltip:
+				DisplayName: 金德尔普林鱼竿
+				Tooltip:
 					'''
-					Casts 3 lines at once
-					'For when 45% power isn't enough'
-					''' */
+					一次抛出三条线
+					“当45%的功率不够用时”
+					'''
 			}
 
 			FishingRodLunar: {
@@ -2765,7 +2770,11 @@ Mods: {
 
 			FlailLocker: {
 				DisplayName: 连枷储物柜
-				Tooltip: 一个失落谜题的遗物
+				Tooltip:
+					'''
+					球被扔出后可以锁定位置，略微增加其伤害范围。
+					按住鼠标右键可以根据你的动量自由挥舞链枷。
+					'''
 			}
 
 			FrostLauncher: {
@@ -4100,52 +4109,52 @@ Mods: {
 			}
 
 			PainTicket: {
-				// DisplayName: Pain Ticket
-				/* Tooltip:
+				DisplayName: 痛苦票
+				Tooltip:
 					'''
-					Right click to pull
-					You'll have a 1 in 90 chance to get a 50% chance at pulling the Legendary Golden Pain Mask [i:StormDiversMod/TheGoldenPainMask], has a hard pity of 90
-					- Failing the 50% chance, you'll get a regular pain mask but your next Golden Pain is guaranteed
-					Failing that, you'll have a 1 in 10 chance to pull an uncommon item, has a hard pity of 10
-					Failing all the above, you'll get a common item
-					-- Pity count --
+					右键点击即可抽取
+					你有 1/90 的概率获得 50% 的概率抽取传奇黄金痛苦面具 [i:StormDiversMod/TheGoldenPainMask]，保底概率为 90。
+					- 如果未能获得 50% 的概率，你将获得一个普通痛苦面具，但你必定会获得下一个黄金痛苦面具。
+					如果仍然没有获得黄金痛苦面具，你将有 1/10 的概率抽取一个罕见物品，保底概率为 10。
+					如果以上所有情况均未获得黄金痛苦面具，你将获得一个普通物品。
+					-- 保底次数 --
 					Golden Pain
 					Guaranteed
 					Uncommon Count
-					''' */
+					'''
 			}
 
 			TheGoldenPainMask: {
-				// DisplayName: Golden Pain Mask
-				// Tooltip: ""
+				DisplayName: 黄金痛苦面具
+				Tooltip: ""
 			}
 
 			PainCoin: {
-				// DisplayName: Pain Token
-				/* Tooltip:
+				DisplayName: 痛苦代币
+				Tooltip:
 					'''
-					Used to craft Pain Tickets
-					-- Current cooldowns --
+					用于制作痛苦券
+					-- 当前冷却时间 --
 					Enemy Drop
 					Enemy Drop Cooldown
 					Boss Drop
 					Boss Drop Cooldown
-					''' */
+					'''
 			}
 
 			Wrangler: {
-				// DisplayName: Remote Sentry Controller
-				/* Tooltip:
+				DisplayName: 远程哨兵控制器
+				Tooltip:
 					'''
-					Can be used to manually aim and fire all placed sentries within range, modded sentries will have increased targetting range
-					When used as an item:
-						Overclocks sentries making them fire 3 times as fast, "AoE" sentires will hit 3 times as fast
-					When equipped as an accessory:
-						Sentries will automatically fire at the cursor when in range
-						Increases maximum sentries by 1
-					Minions and other auto-aiming items can also be manually aimed, but do not get overclocked
-					Cannot be used as an item if one is already equipped
-					''' */
+					可用于手动瞄准并发射范围内所有已放置的哨兵，改装后的哨兵瞄准范围将扩大。
+					作为物品使用时：
+					超频哨兵，使其射速提升3倍，“范围”哨兵的命中速度也将提升3倍。
+					作为饰品装备时：
+					哨兵在射程内会自动向光标方向射击。
+					哨兵最大数量增加1个。
+					召唤物和其他自动瞄准物品也可以手动瞄准，但不会被超频。
+					如果已装备同类物品，则无法再次使用。
+					'''
 			}
 		}
 
@@ -4219,7 +4228,7 @@ Mods: {
 			SnowmanBomb.DisplayName: 雪人爆破手
 			ThePainBoss.DisplayName: 痛苦使者
 			HellSkull.DisplayName: 地狱颅骨
-			// XSentryTarget.DisplayName: Sentry Target
+			XSentryTarget.DisplayName: 哨兵目标
 		}
 
 		Projectiles: {
@@ -4512,7 +4521,7 @@ Mods: {
 			OilCanProj.DisplayName: 油滴
 			BobberCoral.DisplayName: 珊瑚浮标
 			BobberDerpling.DisplayName: 跳跳兽浮标
-			// BobberDerplingGold.DisplayName: Golden Derpling Bobber
+			BobberDerplingGold.DisplayName: 金色德普林浮标
 			BobberLunar.DisplayName: 月球浮标
 			DerpChainProj.DisplayName: 跳跳兽链锯
 			DerpDrillProj.DisplayName: 跳跳兽钻机
@@ -4552,6 +4561,7 @@ Mods: {
 			ExplosionChloroProj.DisplayName: 叶绿爆炸
 			MineBombProj.DisplayName: 粘性地雷
 			FlailLockerProj.DisplayName: 锁链球
+			FlailLockerProj2.DisplayName: 连枷锁球
 			LizardArmourProj.DisplayName: 蜥蜴无人机
 			BazookaProj.DisplayName: 战利品火箭筒
 			BazookaProj2.DisplayName: 火箭筒导弹
@@ -4619,11 +4629,10 @@ Mods: {
 			RoseSickleExplosionProj.DisplayName: 玫瑰爆炸
 			RoseSickleBulletProj.DisplayName: 玫瑰子弹
 			CursedSpearBulletProj.DisplayName: 诅咒霰弹枪子弹
-			// StompBootDrillProj.DisplayName: Drill Boot Drills
-			// VoidProj.DisplayName: Giant Void
+			StompBootDrillProj.DisplayName: 钻靴练习
+			VoidProj.DisplayName: 巨型虚空
 			// VoidProj2.DisplayName: Void Proj2
-			// VoidSuitcaseProj.DisplayName: Cunning Void Suitcase
-			// MeteorBowArrowProj.DisplayName: Meteor Bow Arrow Proj
+			VoidSuitcaseProj.DisplayName: 狡猾的虚空手提箱
 		}
 
 		Tiles: {
@@ -4702,7 +4711,7 @@ Mods: {
 					EnemyMisc: 敌人杂项
 					EnemySpawning: 敌人生成
 					GenMisc: 杂项
-					// AprilFools: April Fools Events
+					AprilFools: 愚人节活动
 				}
 
 				PreventBossStorm: {
@@ -4746,13 +4755,13 @@ Mods: {
 				}
 
 				AFTouchGrass: {
-					// Tooltip: Allows you to craft the Special Grass Seed to activate Touch Grass Mode, disable this config to deactivate Touch Grass Mode in your world
-					// Label: (2025) Touch Grass Mode (Very Unbalanced and not playtested)
+					Tooltip: 允许您制作特殊草籽来激活触摸草模式，禁用此配置即可在您的世界中禁用触摸草模式。
+					Label: (2025) 触碰草地模式（非常不平衡且未经游戏测试）
 				}
 
 				AFGacha: {
-					// Tooltip: This will make the Gacha Pain Tokens drop and generate in chests, allowing you to pull for the Golden Pain Mask, pity count and cooldowns won't reset if disabled
-					// Label: (2026) Golden Pain Mask Gacha System
+					Tooltip: 这将使扭蛋痛苦代币掉落并出现在宝箱中，允许你抽取黄金痛苦面具；即使禁用，保底次数和冷却时间也不会重置。
+					Label: (2026) 黄金痛苦面具扭蛋系统
 				}
 			}
 		}

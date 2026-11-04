@@ -322,6 +322,19 @@ namespace StormDiversMod.Assets.Achievements
         public override Position GetDefaultPosition() => new After("NO_HOBO");
 
     }
+    public class AchievementNoU : ModAchievement
+    {
+        public CustomFlagCondition AchNoUCondition { get; private set; }
+        public override void SetStaticDefaults()
+        {
+            Achievement.SetCategory(AchievementCategory.Challenger);
+            AchNoUCondition = AddCondition();
+        }
+        public override IEnumerable<Position> GetModdedConstraints()
+        {
+            yield return new After(ModContent.GetInstance<AchievementNineLives>());
+        }
+    }
     /*public class AchievementTemple : ModAchievement //Eh, you'd have to create a new world AND character if you missed this one
     {
         public CustomFlagCondition AchTempleCondition { get; private set; }

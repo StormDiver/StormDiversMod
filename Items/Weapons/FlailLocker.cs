@@ -24,7 +24,6 @@ namespace StormDiversMod.Items.Weapons
             //Tooltip.SetDefault("Relic of a lost puzzle");
             Item.ResearchUnlockCount = 1;
         }
-    
         public override void SetDefaults()
         {
             Item.width = 30;
@@ -45,6 +44,23 @@ namespace StormDiversMod.Items.Weapons
             Item.channel = true;
             Item.noUseGraphic = true;
         }
+        public override bool AltFunctionUse(Player player)
+        {
+            return true;
+        }
+        public override bool CanUseItem(Player player)
+        {
+
+            if (player.altFunctionUse == 2) //right
+            {
+                Item.shoot = ModContent.ProjectileType<Projectiles.FlailLockerProj2>();
+            }
+            else //left
+            {
+                Item.shoot = ModContent.ProjectileType<Projectiles.FlailLockerProj>();
+            }
+            return true;
+        }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
@@ -53,12 +69,13 @@ namespace StormDiversMod.Items.Weapons
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddRecipeGroup("StormDiversMod:EvilBars", 15)
-            .AddIngredient(ItemID.ChestLock, 1)
+            .AddIngredient(ItemID.MeteoriteBar, 15)
+            //.AddRecipeGroup("StormDiversMod:EvilBars", 15)
+            .AddRecipeGroup("StormDiversMod:EvilMaterial", 10)
+            //.AddIngredient(ItemID.ChestLock, 1)
             .AddIngredient(ItemID.Chain, 15)
             .AddTile(TileID.Anvils)
             .Register();
-           
         }
     }
 }

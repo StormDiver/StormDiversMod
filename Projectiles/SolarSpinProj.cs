@@ -11,7 +11,7 @@ using Terraria.GameContent.Drawing;
 using Terraria.WorldBuilding;
 using Terraria.DataStructures;
 
-namespace StormDiversMod.Projectiles     //We need this to basically indicate the folder where it is to be read from, so you the texture will load correctly
+namespace StormDiversMod.Projectiles
 {
     public class SolarSpinProj : ModProjectile
     {

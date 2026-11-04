@@ -267,11 +267,11 @@ namespace StormDiversMod.Buffs
 
         public override void Update(Player player, ref int buffIndex)
         {
-            player.endurance += 0.5f;
+            //player.endurance += 0.5f;
             player.thorns = 1.2f;
             player.noKnockback = true;
-            player.velocity.X *= 0.97f;
-            player.runAcceleration *= 0.8f;
+            player.velocity.X *= 0.95f;
+            player.runAcceleration *= 0.75f;
             // jump speed in armorsetbonuses
             if (Main.rand.Next(4) == 0)
             {
@@ -279,6 +279,21 @@ namespace StormDiversMod.Buffs
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 1f;
                 Main.dust[dust].velocity.Y -= 0.5f;
+            }
+            for (int i = 0; i < 10; i++)
+            {
+                double deg = Main.rand.Next(0, 360); //The degrees
+                double rad = deg * (Math.PI / 180); //Convert degrees to radians
+                double dist = 30; //distance away from the player
+                float dustx = player.Center.X - 4 - (int)(Math.Cos(rad) * dist);
+                float dusty = player.Center.Y - (int)(Math.Sin(rad) * dist);
+                if (Collision.CanHitLine(new Vector2(dustx, dusty), 0, 0, player.position, player.width, player.height))//no dust unless line of sight
+                {
+                    var dust = Dust.NewDustDirect(new Vector2(dustx, dusty), 0, 0, 187, 0, 0);
+                    dust.noGravity = true;
+                    dust.scale = 1f;
+                    dust.velocity *= 0;
+                }
             }
         }
     }

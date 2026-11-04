@@ -46,9 +46,26 @@ namespace StormDiversMod.Items.Weapons
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.shoot = ModContent.ProjectileType<Projectiles.DestroyerFlailProj>();
-            Item.shootSpeed = 27f;
+            Item.shootSpeed = 15;
             Item.channel = true;
             Item.noUseGraphic = true;
+        }
+        public override bool AltFunctionUse(Player player)
+        {
+            return true;
+        }
+        public override bool CanUseItem(Player player)
+        {
+
+            if (player.altFunctionUse == 2) //right
+            {
+                Item.shoot = ModContent.ProjectileType<Projectiles.DestroyerFlailProj2>();
+            }
+            else //left
+            {
+                Item.shoot = ModContent.ProjectileType<Projectiles.DestroyerFlailProj>();
+            }
+            return true;
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {

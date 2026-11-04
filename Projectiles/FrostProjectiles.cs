@@ -330,7 +330,6 @@ namespace StormDiversMod.Projectiles
     //___________________________________________________________________________________________________________________________________
     public class FrostStarProj : ModProjectile
     {
-
         public override void SetStaticDefaults()
         {
             //DisplayName.SetDefault("Frost Frizbee");
@@ -747,5 +746,4 @@ namespace StormDiversMod.Projectiles
           
         }
     }
-
 }

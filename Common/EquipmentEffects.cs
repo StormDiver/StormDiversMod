@@ -2181,6 +2181,8 @@ namespace StormDiversMod.Common
                 }
                 
             }
+            if (Player.HasBuff(ModContent.BuffType<GraniteBuff>())) //otherwise DR can go over 100%
+                modifiers.FinalDamage *= 0.5f;
 
             if (Player.HasBuff(ModContent.BuffType<WoodenBuff>()))
             {

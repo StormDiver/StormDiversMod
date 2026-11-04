@@ -163,6 +163,11 @@ Mods: {
 				FriendlyName: What did you think would happen?
 				Description: Attempt to protect yourself with a piece of glass armor, only for it to shatter immediately
 			}
+
+			AchievementNoU: {
+				FriendlyName: No U!
+				Description: Reflect an enemy's projectile using a spinner weapon
+			}
 		}
 
 		MunchiesSupport.ZephyrFeather: Throw either a [i:1516], [i:1517], [i:1518], or [i:1519] into Shimmer
@@ -1399,9 +1404,9 @@ Mods: {
 				SetBonus1: Pressing
 				SetBonus2:
 					'''
-					grants 50% damage resistance, immunity to knockback, and a thorns effect for 5 seconds
+					grants 50% damage resistance, immunity to knockback, and a thorns effect for 2 seconds
 					When activated you have reduced movement speed and jump height
-					Has a 20 second cooldown between uses
+					Has a 5 second cooldown between uses
 					'''
 			}
 
@@ -2772,7 +2777,11 @@ Mods: {
 
 			FlailLocker: {
 				DisplayName: The Flail Locker
-				Tooltip: Relic of a lost puzzle
+				Tooltip:
+					'''
+					The ball can be locked in place after being throw out, slightly increasing its damage range
+					Hold Right click to freely swing the flail around based on your momentum 
+					'''
 			}
 
 			FrostLauncher: {
@@ -3092,7 +3101,11 @@ Mods: {
 
 			MechDestroyerFlail: {
 				DisplayName: The Vaporizer
-				Tooltip: Fires out 8 spikes continuously while spinning and when held out
+				Tooltip:
+					'''
+					Fires out 8 spikes continuously while spinning and when held out
+					Hold Right click to freely swing the flail around based on your momentum 
+					'''
 			}
 
 			MechPrimeStaff: {
@@ -4561,6 +4574,7 @@ Mods: {
 			ExplosionChloroProj.DisplayName: Chlorophyte Explosion
 			MineBombProj.DisplayName: Sticky Mine
 			FlailLockerProj.DisplayName: The Flail Locker Ball
+			FlailLockerProj2.DisplayName: The Flail Locker Ball
 			LizardArmourProj.DisplayName: Lihzarhd Drone
 			BazookaProj.DisplayName: Scavenger's Bazooka Held
 			BazookaProj2.DisplayName: Bazooka Missile
@@ -4632,7 +4646,6 @@ Mods: {
 			VoidProj.DisplayName: Giant Void
 			VoidProj2.DisplayName: Void Proj2
 			VoidSuitcaseProj.DisplayName: Cunning Void Suitcase
-			MeteorBowArrowProj.DisplayName: Meteor Bow Arrow Proj
 		}
 
 		Tiles: {

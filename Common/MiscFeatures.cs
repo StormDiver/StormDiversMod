@@ -1083,7 +1083,6 @@ namespace StormDiversMod.Common
                                 {
                                     projectile.owner = Main.myPlayer;
                                     projectile.velocity.X *= -1f;
-
                                     projectile.velocity.Y *= -1f;
                                     for (int i = 0; i < 1; i++)
                                     {
@@ -1098,6 +1097,7 @@ namespace StormDiversMod.Common
                                     //damage is in npceffects
                                     projectile.netUpdate = true;
                                 }
+                                ModContent.GetInstance<AchievementNoU>().AchNoUCondition.Complete();
                                 reflected = true;
                             }
                         }

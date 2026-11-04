@@ -1,15 +1,15 @@
-﻿using System;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using StormDiversMod.Buffs;
+using System;
 using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Audio;
-using Terraria.GameContent;
-using StormDiversMod.Buffs;
-
-using ReLogic.Content;
-using Microsoft.CodeAnalysis;
 
 
 namespace StormDiversMod.Projectiles
@@ -18,7 +18,164 @@ namespace StormDiversMod.Projectiles
     {
         public override void SetStaticDefaults()
         {
+            //DisplayName.SetDefault("The Flail Locker Ball New");
+            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
+        }
+        public override void SetDefaults()
+        {
+            Projectile.width = 26;
+            Projectile.height = 26;
+            Projectile.friendly = true;
+            Projectile.penetrate = -1;
+            Projectile.DamageType = DamageClass.Melee;
+
+            //Projectile.aiStyle = 15; // Set the aiStyle to that of a flail.
+
+            Projectile.aiStyle = ProjAIStyleID.Flail;
+            //AIType = ProjectileID.BlueMoon;
+
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 10;
+        }
+        bool locked = false;//Has it been locked
+        public override void OnSpawn(IEntitySource source)
+        {
+            Projectile.damage /= 2;
+        }
+        //Projectile.ai[0] == 0; //Spinning
+        //Projectile.ai[0] == 1; //Extending
+        //Projectile.ai[0] == 2; //Retracting from max extension
+        //Projectile.ai[0] == 3; //Unused
+        //Projectile.ai[0] == 4; //Retracting from hit wall/on ground
+        //Projectile.ai[0] == 5; //Hit wall
+        //Projectile.ai[0] == 6; //On ground/falling
+        //Projectile.localAI[0]; //Counts up when on ground
+        //Projectile.localAI[1]; //Counts up when spinning
+        public override void AI()
+        {
+            var player = Main.player[Projectile.owner];
+            if (Projectile.ai[0] == 6f)
+            {
+                Projectile.velocity = Vector2.Zero;
+                var dust2 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 158, 0, 0, 100, default, 1.5f);
+                dust2.noGravity = true;
+                dust2.noLight = true;
+                if (!locked && player.controlUseItem)//when bouncing off tiles effects can still be activated for some reason with no left click
+                {
+                    for (int i = 0; i < 30; i++)
+                    {
+                        Vector2 perturbedSpeed = new Vector2(0, -7f).RotatedByRandom(MathHelper.ToRadians(360));
+                        var dust = Dust.NewDustDirect(new Vector2 (Projectile.Center.X - 1, Projectile.Center.Y - 1), 0, 0, 159, perturbedSpeed.X, perturbedSpeed.Y);
+                        dust.noGravity = true;
+                        dust.scale = 1.5f;
+                    }
+                    SoundEngine.PlaySound(SoundID.Item101 with { Volume = 1.5f }, Projectile.Center);
+                    locked = true;
+                }
+            }
+            else
+            {
+                var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 158, 0, 0, 100, default, 1f);
+                dust.noGravity = true;
+                dust.noLight = true;
+            }
+        }
+        public override void ModifyDamageHitbox(ref Rectangle hitbox) //expands the hurt box, but hitbox size remains the same
+        {
+            if (Projectile.ai[0] == 6f)
+            {
+                hitbox.Width = Projectile.width + 16;
+                hitbox.Height = Projectile.height + 16;
+                hitbox.X -= (hitbox.Width - Projectile.width) / 2;
+                hitbox.Y -= (hitbox.Height - Projectile.height) / 2;
+            }
+        }
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            return true;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Vector2 playerArmPosition = Main.GetPlayerArmPosition(Projectile);
+
+            // This fixes a vanilla GetPlayerArmPosition bug causing the chain to draw incorrectly when stepping up slopes. The flail itself still draws incorrectly due to another similar bug. This should be removed once the vanilla bug is fixed.
+            playerArmPosition.Y -= Main.player[Projectile.owner].gfxOffY;
+
+            Asset<Texture2D> chainTexture = ModContent.Request<Texture2D>("StormDiversMod/Projectiles/FlailLockerChain");
+
+            Rectangle? chainSourceRectangle = null;
+            // Drippler Crippler customizes sourceRectangle to cycle through sprite frames: sourceRectangle = asset.Frame(1, 6);
+            float chainHeightAdjustment = 0f; // Use this to adjust the chain overlap. 
+
+            Vector2 chainOrigin = chainSourceRectangle.HasValue ? (chainSourceRectangle.Value.Size() / 2f) : (chainTexture.Size() / 2f);
+            Vector2 chainDrawPosition = Projectile.Center;
+            Vector2 vectorFromProjectileToPlayerArms = playerArmPosition.MoveTowards(chainDrawPosition, 4f) - chainDrawPosition;
+            Vector2 unitVectorFromProjectileToPlayerArms = vectorFromProjectileToPlayerArms.SafeNormalize(Vector2.Zero);
+            float chainSegmentLength = (chainSourceRectangle.HasValue ? chainSourceRectangle.Value.Height : chainTexture.Height()) + chainHeightAdjustment;
+            if (chainSegmentLength == 0)
+            {
+                chainSegmentLength = 10; // When the chain texture is being loaded, the height is 0 which would cause infinite loops.
+            }
+            float chainRotation = unitVectorFromProjectileToPlayerArms.ToRotation() + MathHelper.PiOver2;
+            int chainCount = 0;
+            float chainLengthRemainingToDraw = vectorFromProjectileToPlayerArms.Length() + chainSegmentLength / 2f;
+
+            // This while loop draws the chain texture from the projectile to the player, looping to draw the chain texture along the path
+            while (chainLengthRemainingToDraw > 0f)
+            {
+                // This code gets the lighting at the current tile coordinates
+                Color chainDrawColor = Lighting.GetColor((int)chainDrawPosition.X / 16, (int)(chainDrawPosition.Y / 16f));
+
+                var chainTextureToDraw = chainTexture;
+
+                // Here, we draw the chain texture at the coordinates
+                Main.spriteBatch.Draw(chainTextureToDraw.Value, chainDrawPosition - Main.screenPosition, chainSourceRectangle, chainDrawColor, chainRotation, chainOrigin, 1f, SpriteEffects.None, 0f);
+
+                // chainDrawPosition is advanced along the vector back to the player by the chainSegmentLength
+                chainDrawPosition += unitVectorFromProjectileToPlayerArms * chainSegmentLength;
+                chainCount++;
+                chainLengthRemainingToDraw -= chainSegmentLength;
+            }
+            if (Projectile.ai[0] == 1) //trial when thrown out
+            {
+                Main.instance.LoadProjectile(Projectile.type);
+                Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
+                Vector2 drawOrigin = new Vector2(texture.Width * 0.5f, Projectile.height * 0.5f);
+                for (int k = 0; k < Projectile.oldPos.Length; k++)
+                {
+                    Vector2 drawPos = (Projectile.oldPos[k] - Main.screenPosition) + drawOrigin + new Vector2(0f, Projectile.gfxOffY);
+                    Color color = Projectile.GetAlpha(lightColor) * ((Projectile.oldPos.Length - k) / (float)Projectile.oldPos.Length);
+                    Main.EntitySpriteDraw(texture, drawPos, new Rectangle(0, Projectile.frame * (texture.Height / Main.projFrames[Projectile.type]), texture.Width, texture.Height / Main.projFrames[Projectile.type]),
+                        color * 0.5f, Projectile.rotation, drawOrigin, Projectile.scale, Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+                }
+            }
+            if (Projectile.ai[0] == 6f) //effect when flail is locked in place
+            {
+                Main.instance.LoadProjectile(Projectile.type);
+                Texture2D texture = (Texture2D)Mod.Assets.Request<Texture2D>("Projectiles/FlailLockerProj");
+                //lightColor.A = 200;
+                Vector2 drawOrigin = new Vector2(Projectile.width * 0.5f, Projectile.height * 0.5f);
+
+                Vector2 drawPos = new Vector2(Projectile.position.X - Main.screenPosition.X, Projectile.position.Y - Main.screenPosition.Y) + drawOrigin;
+                Color color = Color.Yellow * 0.25f;
+                Main.EntitySpriteDraw(texture, drawPos, null, color, Projectile.rotation, drawOrigin, Projectile.scale * 1.45f, SpriteEffects.None, 0);
+            }
+            return true;
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            var player = Main.player[Projectile.owner];
+        }
+    }
+    //_____________________________________________________________________________________
+    public class FlailLockerProj2 : ModProjectile
+    {
+        public override void SetStaticDefaults()
+        {
             //DisplayName.SetDefault("The Flail Locker Ball");
+            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
         }
         public override void SetDefaults()
         {
@@ -34,6 +191,10 @@ namespace StormDiversMod.Projectiles
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
+        }
+        public override void OnSpawn(IEntitySource source)
+        {
+            //Projectile.damage = (int)(Projectile.damage * 0.75f);
         }
         public override void AI()
         {
@@ -69,7 +230,7 @@ namespace StormDiversMod.Projectiles
             if (Projectile.ai[0] == 0f)
             {
                 // This is how far the chain would go measured in pixels
-                float maxChainLength = 250;
+                float maxChainLength = 200;
                 Projectile.tileCollide = true;
 
                 if (currentChainLength > maxChainLength)
@@ -80,7 +241,7 @@ namespace StormDiversMod.Projectiles
 
                     //position += Vector2.Normalize(new Vector2(speedX, speedY)) * 30f;
                 }
-                else if (!player.channel)
+                else if (!player.controlUseTile)
                 {
                     // Once player lets go of the use button, let gravity take over and let air friction slow down the Projectile
                     if (Projectile.velocity.Y < 0f)
@@ -95,13 +256,13 @@ namespace StormDiversMod.Projectiles
                 // When ai[0] == 1f, the Projectile has either hit a tile or has reached maxChainLength, so now we retract the Projectile
                 float elasticFactorA = 14f / player.GetAttackSpeed(DamageClass.MeleeNoSpeed);
                 float elasticFactorB = 0.9f / player.GetAttackSpeed(DamageClass.MeleeNoSpeed);
-                float maxStretchLength = 450; // This is the furthest the flail can stretch before being forced to retract. Make sure that this is a bit more than maxChainLength so you don't accidentally reach maxStretchLength on the initial throw.
+                float maxStretchLength = 500; // This is the furthest the flail can stretch before being forced to retract. Make sure that this is a bit more than maxChainLength so you don't accidentally reach maxStretchLength on the initial throw.
 
                 if (Projectile.ai[1] == 1f)
                     Projectile.tileCollide = false;
 
                 // If the user lets go of the use button, or if the Projectile is stuck behind some tiles as the player moves away, the Projectile goes into a mode where it is forced to retract and no longer collides with tiles.
-                if (!player.channel || currentChainLength > maxStretchLength || !Projectile.tileCollide)
+                if (!player.controlUseTile || currentChainLength > maxStretchLength || !Projectile.tileCollide)
                 {
                     Projectile.ai[1] = 1f;
 
@@ -147,12 +308,11 @@ namespace StormDiversMod.Projectiles
             {
                 Projectile.ai[0] = 1;
                 if (Projectile.velocity.Y > -25f)
-                Projectile.velocity.Y -= 1f;
+                    Projectile.velocity.Y -= 1f;
             }
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-
             // This custom OnTileCollide code makes the Projectile bounce off tiles at 1/5th the original speed, and plays sound and spawns dust if the Projectile was going fast enough.
             bool shouldMakeSound = false;
 
@@ -188,7 +348,7 @@ namespace StormDiversMod.Projectiles
                 Collision.HitTiles(Projectile.position, Projectile.velocity, Projectile.width, Projectile.height);
                 // Play the sound
                 SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-                
+
             }
             return false;
         }
@@ -225,36 +385,7 @@ namespace StormDiversMod.Projectiles
                 // This code gets the lighting at the current tile coordinates
                 Color chainDrawColor = Lighting.GetColor((int)chainDrawPosition.X / 16, (int)(chainDrawPosition.Y / 16f));
 
-                // Flaming Mace and Drippler Crippler use code here to draw custom sprite frames with custom lighting.
-                // Cycling through frames: sourceRectangle = asset.Frame(1, 6, 0, chainCount % 6);
-                // This example shows how Flaming Mace works. It checks chainCount and changes chainTexture and draw color at different values
-
                 var chainTextureToDraw = chainTexture;
-                /*if (chainCount >= 4)
-                {
-                    // Use normal chainTexture and lighting, no changes
-                }
-                else if (chainCount >= 2)
-                {
-                    // Near to the ball, we draw a custom chain texture and slightly make it glow if unlit.
-                    chainTextureToDraw = chainTextureExtra;
-                    byte minValue = 140;
-                    if (chainDrawColor.R < minValue)
-                        chainDrawColor.R = minValue;
-
-                    if (chainDrawColor.G < minValue)
-                        chainDrawColor.G = minValue;
-
-                    if (chainDrawColor.B < minValue)
-                        chainDrawColor.B = minValue;
-                }
-                else
-                {
-                    // Close to the ball, we draw a custom chain texture and draw it at full brightness glow.
-                    chainTextureToDraw = chainTextureExtra;
-                    chainDrawColor = Color.White;
-                }*/
-
                 // Here, we draw the chain texture at the coordinates
                 Main.spriteBatch.Draw(chainTextureToDraw.Value, chainDrawPosition - Main.screenPosition, chainSourceRectangle, chainDrawColor, chainRotation, chainOrigin, 1f, SpriteEffects.None, 0f);
 
@@ -263,86 +394,21 @@ namespace StormDiversMod.Projectiles
                 chainCount++;
                 chainLengthRemainingToDraw -= chainSegmentLength;
             }
-
-            
+            Main.instance.LoadProjectile(Projectile.type);
+            Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
+            Vector2 drawOrigin = new Vector2(texture.Width * 0.5f, Projectile.height * 0.5f);
+            for (int k = 0; k < Projectile.oldPos.Length; k++)
+            {
+                Vector2 drawPos = (Projectile.oldPos[k] - Main.screenPosition) + drawOrigin + new Vector2(0f, Projectile.gfxOffY);
+                Color color = Projectile.GetAlpha(lightColor) * ((Projectile.oldPos.Length - k) / (float)Projectile.oldPos.Length);
+                Main.EntitySpriteDraw(texture, drawPos, new Rectangle(0, Projectile.frame * (texture.Height / Main.projFrames[Projectile.type]), texture.Width, texture.Height / Main.projFrames[Projectile.type]),
+                    color * 0.5f, Projectile.rotation, drawOrigin, Projectile.scale, Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+            }
             return true;
         }
-        /*public override bool PreDraw(ref Color lightColor)
-        {
-            
-            var player = Main.player[Projectile.owner];
-
-            Vector2 mountedCenter = player.MountedCenter + new Vector2(4 * player.direction, 6);
-            Texture2D chainTexture = (Texture2D)Mod.Assets.Request<Texture2D>("Projectiles/DestroyerFlailChain");
-
-            var drawPosition = Projectile.Center;
-            var remainingVectorToPlayer = mountedCenter - drawPosition;
-
-            float rotation = remainingVectorToPlayer.ToRotation() - MathHelper.PiOver2;
-
-            if (Projectile.alpha == 0)
-            {
-                int direction = -1;
-
-                if (Projectile.Center.X < mountedCenter.X)
-                    direction = 1;
-
-                player.itemRotation = (float)Math.Atan2(remainingVectorToPlayer.Y * direction, remainingVectorToPlayer.X * direction);
-            }
-
-            // This while loop draws the chain texture from the projectile to the player, looping to draw the chain texture along the path
-            while (true)
-            {
-                float length = remainingVectorToPlayer.Length();
-
-                // Once the remaining length is small enough, we terminate the loop
-                if (length < 25f || float.IsNaN(length))
-                    break;
-
-                // drawPosition is advanced along the vector back to the player by 12 pixels
-                // 12 comes from the height of ExampleFlailProjectileChain.png and the spacing that we desired between links
-                drawPosition += remainingVectorToPlayer * 12 / length;
-                remainingVectorToPlayer = mountedCenter - drawPosition;
-
-                // Finally, we draw the texture at the coordinates using the lighting information of the tile coordinates of the chain section
-                Color color = Lighting.GetColor((int)drawPosition.X / 16, (int)(drawPosition.Y / 16f));
-                Main.EntitySpriteDraw(chainTexture, drawPosition - Main.screenPosition, null, color, rotation, chainTexture.Size() * 0.5f, 1f, SpriteEffects.None, 0);
-            }
-           
-            return true;
-        }*/
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             var player = Main.player[Projectile.owner];
-
-            /*if (firedspike == false && !player.controlUseItem)//Create spikes once when fail is launched
-            {
-
-                float numberProjectiles = 8;
-                float rotation = MathHelper.ToRadians(180);
-                //position += Vector2.Normalize(new Vector2(speedX, speedY)) * 30f;
-                for (int j = 0; j < numberProjectiles; j++)
-                {
-                    float speedX = 0f;
-                    float speedY = 11f;
-                    Vector2 perturbedSpeed = new Vector2(speedX, speedY).RotatedBy(MathHelper.Lerp(-rotation, rotation, j / (numberProjectiles)));
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), new Vector2(Projectile.Center.X, Projectile.Center.Y), new Vector2(perturbedSpeed.X, perturbedSpeed.Y), ModContent.ProjectileType<DestroyerFlailProj3>(), (int)(Projectile.damage * 0.4f), 0.5f, Projectile.owner);
-                }
-
-                SoundEngine.PlaySound(SoundID.Item17 with{Volume = 1.5f}, Projectile.Center);
-
-                firedspike = true;
-            }*/
-        }
-        public override void PostDraw(Color lightColor)
-        {
-
-            Texture2D texture = (Texture2D)Mod.Assets.Request<Texture2D>("Projectiles/DestroyerFlailProj_Glow");
-
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, Projectile.Center, Projectile.scale, Projectile.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
-
-
         }
     }
-    
 }

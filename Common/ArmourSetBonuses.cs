@@ -8,6 +8,7 @@ using StormDiversMod.Projectiles;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.ExceptionServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -127,7 +128,28 @@ namespace StormDiversMod.Common
             cryosetcooldown = 0;
             granitesetcooldown = 0;
         }
+        public override void ArmorSetBonusActivated() //1.4.5 put them in here
+        {
+            var list = StormDiversMod.ArmourSpecialHotkey.GetAssignedKeys();
+            string keyName = "(Not bound, set in controls)";
+            if (list.Count > 0)
+            {
+                keyName = list[0];
+            }
+            string toggletext = "Hello there, to activate the set bonus please press: ";
 
+            if (graniteSet)
+                Main.NewText(toggletext + keyName, Color.Indigo);
+            if (cryoSet)
+                Main.NewText(toggletext + keyName, Color.LightBlue);
+            if (twilightSet)
+                Main.NewText(toggletext + keyName, Color.Purple);
+            if (hellSoulSet)
+                Main.NewText(toggletext + keyName, Color.Violet);
+            if (santankSet)
+                Main.NewText(toggletext + keyName, Color.Red);
+            base.ArmorSetBonusActivated();
+        }
         //===============================================================================================================
 
         public override void PostUpdateEquips() //Updates every frame
@@ -850,7 +872,7 @@ namespace StormDiversMod.Common
                 }*/
                 if (StormDiversMod.ArmourSpecialHotkey.JustPressed && granitesetcooldown <= 0)
                 {
-                    Player.AddBuff(ModContent.BuffType<GraniteBuff>(), 300);
+                    Player.AddBuff(ModContent.BuffType<GraniteBuff>(), 120);
                     //Player.GetAttackSpeed(DamageClass.Melee) += 0.2f;
                     for (int i = 0; i < 50; i++)
                     {
@@ -859,9 +881,10 @@ namespace StormDiversMod.Common
                         dust.scale = 1.5f;
                         dust.noGravity = true;
                     }
-                    SoundEngine.PlaySound(SoundID.Item122, Player.Center);
-                    granitesetcooldown = 1500;
+                    //SoundEngine.PlaySound(SoundID.Item101, Player.Center);
+                    SoundEngine.PlaySound(SoundID.NPCHit53 with { Volume = 0.75f, Pitch = 0f, MaxInstances = 0 }, Player.Center);
 
+                    granitesetcooldown = 300 + 120; //Cowndown starts when buff is first applied, so add on 5 seconds)
                 }
 
                 if (StormDiversMod.ArmourSpecialHotkey.JustPressed && granitesetcooldown > 0 && !Player.HasBuff(ModContent.BuffType<GraniteBuff>()))

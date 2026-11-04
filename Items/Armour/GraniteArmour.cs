@@ -49,16 +49,9 @@ namespace StormDiversMod.Items.Armour
         public override void ArmorSetShadows(Player player)
         {
             if (player.HasBuff(ModContent.BuffType<GraniteBuff>()))
-            {
-
                 player.armorEffectDrawOutlines = true;
-            }
             else
-            {
                 player.armorEffectDrawOutlines = false;
-
-            }
-
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -77,8 +70,8 @@ namespace StormDiversMod.Items.Armour
                 keyName = list[0];
             }
 
-            //player.setBonus = "Press '" + keyName + "' grants the Granite Barrier buff which grants 50% damage resistance, immunity to knockback, and a thorns effect for 5 seconds
-            //\nThe Granite barrier reduces movement speed and jump height\nHas a 20 second cooldown between uses";
+            //player.setBonus = "Press '" + keyName + "' grants the Granite Barrier buff which grants 50% damage resistance, immunity to knockback, and a thorns effect for 2 seconds
+            //\nThe Granite barrier reduces movement speed and jump height\nHas a 5 second cooldown between uses";
             player.setBonus = this.GetLocalization("SetBonus1").Value + " '" + keyName + "' " + this.GetLocalization("SetBonus2").Value;
 
             player.GetModPlayer<ArmourSetBonuses>().graniteSet = true;
