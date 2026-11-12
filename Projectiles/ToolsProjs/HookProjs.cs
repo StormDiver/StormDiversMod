@@ -139,8 +139,6 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 				// Draw chain
 				Main.EntitySpriteDraw(chainTexture.Value, center - Main.screenPosition, chainTexture.Value.Bounds, drawColor, chainRotation, chainTexture.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 			}
-
-
 			// Stop vanilla from drawing the default chain.
 			return false;
 		}
@@ -191,12 +189,8 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 			return hooksOut <= 3;
 		}
 
-        //Return true if it is like: Hook, CandyCaneHook, BatHook, GemHooks
-
-		// Use this to kill oldest hook. For hooks that kill the oldest when shot, not when the newest latches on: Like SkeletronHand
-		// You can also change the projectile like: Dual Hook, Lunar Hook
-		 public override void UseGrapple(Player player, ref int type)
-		 {
+		public override void UseGrapple(Player player, ref int type)
+		{
 			int hooksOut = 0;
 			int oldestHookIndex = -1;
 			int oldestHookTimeLeft = 100000;
@@ -216,7 +210,7 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 			{
 				Main.projectile[oldestHookIndex].Kill();
 			}
-		 }
+		}
 
 		// Amethyst Hook is 300, Static Hook is 600.
 		public override float GrappleRange()
@@ -297,7 +291,7 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 		public override void SetStaticDefaults()
 		{
             //DisplayName.SetDefault("Lightning Hook");
-            ProjectileID.Sets.SingleGrappleHook[Type] = true;
+            //ProjectileID.Sets.SingleGrappleHook[Type] = true;
         }
 		public override void SetDefaults()
 		{
@@ -306,7 +300,9 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 			Projectile.height = 22;
 			Projectile.light = 0.3f;
 		}
-		public override void AI()
+        bool haslatched;
+      
+        public override void AI()
 		{
 			if (Main.rand.Next(6) == 0)
 			{
@@ -314,9 +310,8 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 				dust.noGravity = true;
 				dust.scale = 0.5f;
 			}
-		}
-		// Use this hook for hooks that can have multiple hooks mid-flight: Dual Hook, Web Slinger, Fish Hook, Static Hook, Lunar Hook.
-		/*public override bool? CanUseGrapple(Player player)
+        }
+        public override bool? CanUseGrapple(Player player)
 		{
 			int hooksOut = 0;
 			for (int l = 0; l < 1000; l++)
@@ -326,46 +321,44 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 					hooksOut++;
 				}
 			}
+			return hooksOut <= 1;
+		}
+        public override void UseGrapple(Player player, ref int type)
+        {
+            int hooksOut = 0;
+            int oldestHookIndex = -1;
+            int oldestHookTimeLeft = 100000;
+            for (int i = 0; i < 1000; i++)
+            {
+                if (Main.projectile[i].active && Main.projectile[i].owner == Projectile.whoAmI && Main.projectile[i].type == Projectile.type)
+                {
+                    hooksOut++;
+                    if (Main.projectile[i].timeLeft < oldestHookTimeLeft)
+                    {
+                        oldestHookIndex = i;
+                        oldestHookTimeLeft = Main.projectile[i].timeLeft;
+                    }
+                }
+            }
+            if (hooksOut > 2) //throw out 2 hooks at once
+            {
+                Main.projectile[oldestHookIndex].Kill();
+            }
+        }
+        public override bool? GrappleCanLatchOnTo(Player player, int x, int y)
+        {
+            return base.GrappleCanLatchOnTo(player, x, y);
+        }
 
-			return hooksOut <= 2;
-		}*/
-
-		//Return true if it is like: Hook, CandyCaneHook, BatHook, GemHooks
-
-		// Use this to kill oldest hook. For hooks that kill the oldest when shot, not when the newest latches on: Like SkeletronHand
-		// You can also change the projectile like: Dual Hook, Lunar Hook
-		// public override void UseGrapple(Player player, ref int type)
-		// {
-		//	int hooksOut = 0;
-		//	int oldestHookIndex = -1;
-		//	int oldestHookTimeLeft = 100000;
-		//	for (int i = 0; i < 1000; i++)
-		//	{
-		//		if (Main.projectile[i].active && Main.projectile[i].owner == projectile.whoAmI && Main.projectile[i].type == projectile.type)
-		//		{
-		//			hooksOut++;
-		//			if (Main.projectile[i].timeLeft < oldestHookTimeLeft)
-		//			{
-		//				oldestHookIndex = i;
-		//				oldestHookTimeLeft = Main.projectile[i].timeLeft;
-		//			}
-		//		}
-		//	}
-		//	if (hooksOut > 1)
-		//	{
-		//		Main.projectile[oldestHookIndex].Kill();
-		//	}
-		// }
-
-		// Amethyst Hook is 300, Static Hook is 600.
-		public override float GrappleRange()
+        // Amethyst Hook is 300, Static Hook is 600.
+        public override float GrappleRange()
 		{
-			return 512f;
+			return 512;
 		}
 
 		public override void NumGrappleHooks(Player player, ref int numHooks)
 		{
-			numHooks = 1; // The amount of hooks that can be shot out
+			numHooks = 1; // The amount of hooks that can be latched
 		}
 
 		// default is 11, Lunar is 24
@@ -411,8 +404,6 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 				// Draw chain
 				Main.EntitySpriteDraw(chainTexture.Value, center - Main.screenPosition, chainTexture.Value.Bounds, drawColor, chainRotation, chainTexture.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 			}
-
-
 			// Stop vanilla from drawing the default chain.
 			return false;
 		}

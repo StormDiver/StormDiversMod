@@ -199,8 +199,7 @@ namespace StormDiversMod.Items.Weapons
 
             Item.shoot = ModContent.ProjectileType<Projectiles.GladiatorStaffProj>();
 
-            Item.shootSpeed = 8f;
-
+            Item.shootSpeed = 3f;
 
             Item.noMelee = true; //Does the weapon itself inflict damage?
         }
@@ -219,22 +218,26 @@ namespace StormDiversMod.Items.Weapons
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-           
             Vector2 muzzleOffset = Vector2.Normalize(new Vector2(velocity.X, velocity.Y)) * 60;
             if (Collision.CanHit(position, 0, 0, position + muzzleOffset, 0, 0))
             {
                 position += muzzleOffset;
             }
-            float numberProjectiles = 3;
+            for (int i = 0; i < 3; i++)
+            {
+                Vector2 perturbedSpeed = new Vector2(velocity.X, velocity.Y);
+                float posX = player.Center.X + Main.rand.NextFloat(35f, -35f);
+                float posY = player.Center.Y + Main.rand.NextFloat(10f, -40f) * player.gravDir;
+
+                Projectile.NewProjectile(source, new Vector2(posX, posY), new Vector2(perturbedSpeed.X, perturbedSpeed.Y), type, damage, knockback, player.whoAmI);
+            }
+            /*float numberProjectiles = 3;
             float rotation = MathHelper.ToRadians(15);
             for (int i = 0; i < numberProjectiles; i++)
             {
-                Vector2 perturbedSpeed = new Vector2(velocity.X, velocity.Y).RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (numberProjectiles - 1)));
-
-
                 //Vector2 perturbedSpeed = new Vector2(velocity.X, velocity.Y).RotatedByRandom(MathHelper.ToRadians(0));
                 Projectile.NewProjectile(source, new Vector2(position.X, position.Y), new Vector2(perturbedSpeed.X, perturbedSpeed.Y), type, damage, knockback, player.whoAmI);
-            }
+            }*/
             return false;
         }
 
@@ -245,8 +248,6 @@ namespace StormDiversMod.Items.Weapons
              .AddIngredient(ModContent.ItemType<Items.Materials.RedSilk>(), 3)
              .AddTile(TileID.Anvils)
              .Register();
-
         }
-
     }
 }

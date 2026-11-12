@@ -32,7 +32,7 @@ namespace StormDiversMod.Items.Weapons
             Item.rare = ItemRarityID.Green;
            
             Item.knockBack = 6f;
-            Item.damage = 50;
+            Item.damage = 42;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.UseSound = SoundID.Item1;
             Item.DamageType = DamageClass.MeleeNoSpeed;

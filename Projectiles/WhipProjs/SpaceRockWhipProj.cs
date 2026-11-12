@@ -168,8 +168,8 @@ namespace StormDiversMod.Projectiles.WhipProjs
 		}
 		public override void SetDefaults()
 		{
-			Projectile.width = 12;
-			Projectile.height = 12;
+			Projectile.width = 26;
+			Projectile.height = 26;
 			Projectile.light = 0.1f;
 			Projectile.friendly = true;
 			Projectile.ignoreWater = false;
@@ -187,9 +187,17 @@ namespace StormDiversMod.Projectiles.WhipProjs
 		int rotate;
         public override void OnSpawn(IEntitySource source)
         {
+            for (int i = 0; i < 30; i++) 
+            {
+                Vector2 perturbedSpeed = new Vector2(0, -2f).RotatedByRandom(MathHelper.ToRadians(360));
+
+                var dust = Dust.NewDustDirect(Projectile.Center, 0, 0, 174, perturbedSpeed.X, perturbedSpeed.Y);
+                dust.noGravity = true;
+                dust.scale = 1.5f;
+
+            }
             for (int i = 0; i < 25; i++)
             {
-
                 var dust = Dust.NewDustDirect(new Vector2(Projectile.Center.X, Projectile.Center.Y), 0, 0, 6);
                 dust.scale = 1.2f;
                 dust.noGravity = true;
@@ -201,7 +209,7 @@ namespace StormDiversMod.Projectiles.WhipProjs
 		{
 			var player = Main.player[Projectile.owner];
 
-			if (Projectile.position.Y > (player.position.Y))
+			if (Projectile.position.Y > (player.position.Y + 250))
 			{
 				Projectile.tileCollide = true;
 			}
@@ -216,14 +224,12 @@ namespace StormDiversMod.Projectiles.WhipProjs
 				Lighting.AddLight(Projectile.Center, ((255 - Projectile.alpha) * 0.1f) / 255f, ((255 - Projectile.alpha) * 0.1f) / 255f, ((255 - Projectile.alpha) * 0.1f) / 255f);   //this is the light colors
 			}
 
-			if (Main.rand.Next(2) == 0)     //this defines how many dust to spawn
-			{
-				int dust = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 6, Projectile.velocity.X, Projectile.velocity.Y, 130, default, 1f);   //this defines the flames dust and color, change DustID to wat dust you want from Terraria, or add mod.DustType("CustomDustName") for your custom dust
+            for (int i = 0; i < 2; i++)
+            {
+                int dust = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 6, 0, 0, 130, default, 1f);   //this defines the flames dust and color, change DustID to wat dust you want from Terraria, or add mod.DustType("CustomDustName") for your custom dust
 				Main.dust[dust].noGravity = true; //this make so the dust has no gravity
-				Main.dust[dust].velocity *= -0.3f;
-				int dust2 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 0, Projectile.velocity.X, Projectile.velocity.Y, 130, default, 1f);   //this defines the flames dust and color, change DustID to wat dust you want from Terraria, or add mod.DustType("CustomDustName") for your custom dust
+				int dust2 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 0, 0, 0, 130, default, 1f);   //this defines the flames dust and color, change DustID to wat dust you want from Terraria, or add mod.DustType("CustomDustName") for your custom dust
 				Main.dust[dust2].noGravity = true; //this make so the dust has no gravity
-				Main.dust[dust2].velocity *= -0.3f;
 
 			}
             if (Projectile.owner == Main.myPlayer && Projectile.timeLeft <= 3)
@@ -263,11 +269,10 @@ namespace StormDiversMod.Projectiles.WhipProjs
             int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), new Vector2(Projectile.Center.X, Projectile.Center.Y), new Vector2(0, 0), ModContent.ProjectileType<ExplosionCompactProj>(), 0, 0, Projectile.owner);
             Main.projectile[proj].scale = 1f;
 
-            for (int i = 0; i < 10; i++)
+            for (int i = 0; i < 20; i++)
 			{
-
-				var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 0, 0, 0, 130, default, 0.5f);
-				var dust2 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 6, 0, 0, 130, default, 1f);
+				var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 0, 0, 0, 130, default, 0.75f);
+				var dust2 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 6, 0, 0, 130, default, 1.25f);
 			}
 		}
 		public override bool PreDraw(ref Color lightColor)

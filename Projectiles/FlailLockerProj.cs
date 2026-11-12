@@ -163,6 +163,10 @@ namespace StormDiversMod.Projectiles
             }
             return true;
         }
+        public override bool PreDrawExtras() //prevent blue moon chain being drawn
+        {
+            return false;
+        }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             var player = Main.player[Projectile.owner];

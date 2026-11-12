@@ -884,7 +884,7 @@ namespace StormDiversMod.Common
                     //SoundEngine.PlaySound(SoundID.Item101, Player.Center);
                     SoundEngine.PlaySound(SoundID.NPCHit53 with { Volume = 0.75f, Pitch = 0f, MaxInstances = 0 }, Player.Center);
 
-                    granitesetcooldown = 300 + 120; //Cowndown starts when buff is first applied, so add on 5 seconds)
+                    granitesetcooldown = 300 + 120; //(Countdown starts when buff is first applied, so add on 5 seconds)
                 }
 
                 if (StormDiversMod.ArmourSpecialHotkey.JustPressed && granitesetcooldown > 0 && !Player.HasBuff(ModContent.BuffType<GraniteBuff>()))
@@ -898,25 +898,18 @@ namespace StormDiversMod.Common
                         //dust.noGravity = true;
                     }
                 }
-                if (granitesetcooldown > 0) //only count down when set is equipped
-                {
-                    granitesetcooldown--;
-                }
             }
             else
-            {
                 Player.ClearBuff(ModContent.BuffType<GraniteBuff>());
-            }
+
+            if (granitesetcooldown > 0) 
+                granitesetcooldown--;
 
             if (!Player.HasBuff(ModContent.BuffType<GraniteBuff>()) && granitesetcooldown > 0) //once buff is removed add remaining duration to debuff
-            {
                 Player.AddBuff(ModContent.BuffType<GraniteDebuff>(), granitesetcooldown);
-            }
            
             if (Player.HasBuff(ModContent.BuffType<GraniteBuff>()))
-            {
                 Player.jumpSpeed *= 0.85f;
-            }
         }
         //=====================For attacking an enemy with anything===========================================
         public override void OnHitAnything(float x, float y, Entity victim)

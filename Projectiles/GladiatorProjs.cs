@@ -8,6 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria.Audio;
 using Terraria.GameContent;
 using StormDiversMod.Buffs;
+using Terraria.DataStructures;
 
 namespace StormDiversMod.Projectiles
 {
@@ -26,15 +27,26 @@ namespace StormDiversMod.Projectiles
             Projectile.friendly = true;
             Projectile.penetrate = 1;
             Projectile.DamageType = DamageClass.Magic;
-            Projectile.timeLeft = 60;
+            Projectile.timeLeft = 90;
             Projectile.aiStyle = 0;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
         }
-       
+        public override void OnSpawn(IEntitySource source)
+        {
+            for (int i = 0; i < 20; i++)
+            {
+                var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 228);
+                dust.noGravity = true;
+                dust.scale = 1.5f;
+            }
+        }
         public override void AI()
         {
             Projectile.rotation = (float)Math.Atan2((double)Projectile.velocity.Y, (double)Projectile.velocity.X) + 1.57f;
+            if (Projectile.timeLeft > 50)
+                Projectile.velocity *= 1.05f;
+
             if (Main.rand.Next(2) == 0)
             {
                 Dust dust;

@@ -77,19 +77,16 @@ namespace StormDiversMod.Items.Weapons
         float posY;
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            
             for (int i = 0; i < 3; i++)
             {
                 float posX = position.X + Main.rand.NextFloat(35f, -35f);
-                
-                    posY = position.Y + Main.rand.NextFloat(10f, -40f) * player.gravDir;
-                
+                posY = position.Y + Main.rand.NextFloat(10f, -40f) * player.gravDir;
+
                 Projectile.NewProjectile(source, new Vector2(posX, posY), new Vector2(velocity.X, velocity.Y), type, damage, knockback, player.whoAmI);
             }
             SoundEngine.PlaySound(SoundID.Duck, player.Center);
 
             return false;
-
         }
         public override void AddRecipes()
         {
@@ -99,7 +96,6 @@ namespace StormDiversMod.Items.Weapons
             .AddTile(TileID.MythrilAnvil)
             .Register();
         }
-      
     }
     //____________________________________________________________________________________________________
     public class QuackStaffSuper : ModItem

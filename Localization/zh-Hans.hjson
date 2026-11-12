@@ -2308,7 +2308,7 @@ Mods: {
 
 			StormHook: {
 				DisplayName: 闪电钩爪
-				Tooltip: 射出一个快速的单钩
+				Tooltip: 发射2个快速钩，但一次只能挂载1个。
 			}
 
 			SuperHeartPickup: {

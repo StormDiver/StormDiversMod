@@ -2312,7 +2312,7 @@ Mods: {
 
 			StormHook: {
 				DisplayName: Lightning Hook
-				Tooltip: Fires out a single fast hook
+				Tooltip: Launches 2 fast hooks, but only 1 can be attached at a time
 			}
 
 			SuperHeartPickup: {
@@ -3441,7 +3441,7 @@ Mods: {
 					8 summon tag damage
 					18% summon tag critical strike chance
 					Your summons will focus struck enemies
-					Asteroid fragments fall upon the targeted enemy when hit by summons
+					Asteroid boulders fall upon the targeted enemy when hit by summons
 					'''
 			}
 
@@ -4358,7 +4358,7 @@ Mods: {
 			DesertSpearTipProj.DisplayName: Forbidden Spear Dust
 			DesertSpellProj.DisplayName: Forbidden Sand
 			DestroyerFlailProj.DisplayName: Vaporizer Flail
-			DestroyerFlailProj2.DisplayName: Destroyer Flail Unused
+			DestroyerFlailProj2.DisplayName: Vaporizer Flail
 			DestroyerFlailProj3.DisplayName: Vaporizer Spike
 			EnchantedSwordProj.DisplayName: Enchanted Sword
 			EnchantedSwordProj2.DisplayName: Enchanted Sword

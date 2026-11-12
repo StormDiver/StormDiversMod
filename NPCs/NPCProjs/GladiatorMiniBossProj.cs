@@ -55,7 +55,7 @@ namespace StormDiversMod.NPCs.NPCProjs
             dust.noGravity = true;
             //dust.noLight = true;
 
-            if (Projectile.ai[0] <= 100 && Projectile.ai[0] >= 40)
+            if (Projectile.ai[0] <= 70 && Projectile.ai[0] >= 10)
             {
                 Projectile.velocity.X *= 1.04f;
                 Projectile.velocity.Y *= 1.04f;

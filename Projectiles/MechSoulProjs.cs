@@ -495,6 +495,10 @@ namespace StormDiversMod.Projectiles
         {
             var player = Main.player[Projectile.owner];
         }
+        public override bool PreDrawExtras() //prevent blue moon chain being drawn
+        {
+            return false;
+        }
         public override void PostDraw(Color lightColor) //glowmask for animated 
         {
             Texture2D texture = (Texture2D)Mod.Assets.Request<Texture2D>("Projectiles/DestroyerFlailProj_Glow");
