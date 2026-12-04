@@ -15,7 +15,7 @@
 [*]2 new members for the Frost Legion
 [*]Extra generated Granite, Marble, and Mushroom chests in their respective biomes
 [*]Full Wikithis support
-[*][b]28 new Achievements[/b]
+[*][b]29 new Achievements[/b]
 [/list]
 
 [h2]Quality of Life features:[/h2]

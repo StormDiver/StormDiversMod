@@ -277,7 +277,7 @@ namespace StormDiversMod.Projectiles.ToolsProjs
 
                 Vector2 drawOrigin = new Vector2(texture.Width * 0.5f, Projectile.height * 0.5f + 7); //Seems to fit just about right
             if (Projectile.ai[1] <= 0) //This is set above 0 when pulling in an item
-            {                                                                //V Have to put vertical offset here or it messes up
+            {                                                                //V Have to put horizontal offset here or it messes up
                 Main.EntitySpriteDraw(texture, Projectile.Center + new Vector2(7, 0) - Main.screenPosition, new Rectangle(0, Projectile.frame * (texture.Height / Main.projFrames[Projectile.type]), texture.Width, texture.Height / Main.projFrames[Projectile.type]),
                     Color.White, Projectile.rotation, drawOrigin, Projectile.scale, Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
             }

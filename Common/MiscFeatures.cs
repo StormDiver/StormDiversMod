@@ -114,9 +114,15 @@ namespace StormDiversMod.Common
 
         }
         //int bufftimer;
+
+        int explodecooldown;
         
         public override void PostUpdateEquips() //Updates every frame
         {
+            /*if (Player.controlUseTile) //Self Kill
+            {
+                 player.KillMe(PlayerDeathReason.ByCustomReason("Pain"), 9999, 0);
+            }*/
             if (Player.HasBuff(BuffID.PotionSickness))
             {
                 /*int buffindex = Player.FindBuffIndex(BuffID.PotionSickness);
@@ -348,6 +354,22 @@ namespace StormDiversMod.Common
             {
                 Player.accFishingLine = true; //had to do this to make it work
             }
+
+            /*if (explodecooldown > 0)
+                explodecooldown--;
+
+            int damageDone = Player.statLife * 10;
+
+            if (Player.controlUseTile && explodecooldown == 0)
+            {
+                int projID = Projectile.NewProjectile(null, new Vector2(Player.Center.X, Player.Center.Y), new Vector2(0, 0), ModContent.ProjectileType<AncientArmourProj>(), (int)(damageDone), 5, Player.whoAmI);
+                Main.projectile[projID].scale = 1 * damageDone / 10;
+                Player.statLife = 1;
+                Player.immune = true;
+                Player.immuneTime = 120;
+
+                explodecooldown = 500;
+            }*/
         }
         int whackcount;
         public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)
@@ -440,7 +462,7 @@ namespace StormDiversMod.Common
                             Main.NewText("!$%!£&%!", Color.IndianRed);
                         }
                     }
-                    if (whackcount >= 175) // + 15 gives 100 hits bfore restarting text
+                    if (whackcount >= 175) // + 15 gives 100 hits before restarting text
                     {
                         whackcount = 0;
                     }
@@ -1014,6 +1036,7 @@ namespace StormDiversMod.Common
         public bool reflected;
         bool reflectflash;
         int distance;
+        public float bonusdmg;
         public override void AI(Projectile projectile)
         {
             var player = Main.LocalPlayer;
@@ -1028,13 +1051,25 @@ namespace StormDiversMod.Common
             //var projreflect = Main.projectile[mod.ProjectileType("SelenianBladeProj")];
             //if (Main.LocalPlayer.HasBuff(BuffType<SelenianBuff>()))
             if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.TheSickle>()) //15 frame parry, 2.5 second cooldown
+            {
                 distance = 60;
-            if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.FrostSpinner>()) //20 frame parry, 2 second cooldown
+                bonusdmg = 1;
+            }
+            else if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.FrostSpinner>()) //20 frame parry, 2 second cooldown
+            {
                 distance = 80;
-            if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.TheScythe>()) //25 frame parry, 1.5 second cooldown
+                bonusdmg = 1.5f;
+            }
+            else if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.TheScythe>()) //25 frame parry, 1.5 second cooldown
+            {
                 distance = 100;
-            if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.LunarSolarSpin>()) //30 frame parry, 0.5 second cooldown
+                bonusdmg = 2f;
+            }
+            else if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.LunarSolarSpin>()) //30 frame parry, 0.5 second cooldown
+            {
                 distance = 120;
+                bonusdmg = 3;
+            }
             if (projectile.aiStyle != 20)
             {
                 if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.TheSickle>() || player.HeldItem.type == ModContent.ItemType<Items.Weapons.FrostSpinner>() || player.HeldItem.type == ModContent.ItemType<Items.Weapons.TheScythe>() || player.HeldItem.type == ModContent.ItemType<Items.Weapons.LunarSolarSpin>())
@@ -1096,6 +1131,9 @@ namespace StormDiversMod.Common
                                     projectile.hostile = false;
                                     //damage is in npceffects
                                     projectile.netUpdate = true;
+                                    //projectile.damage *= 2;
+                                    projectile.extraUpdates += 1;
+                                    projectile.ArmorPenetration = 50;
                                 }
                                 ModContent.GetInstance<AchievementNoU>().AchNoUCondition.Complete();
                                 reflected = true;

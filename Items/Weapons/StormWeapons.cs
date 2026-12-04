@@ -29,7 +29,6 @@ namespace StormDiversMod.Items.Weapons
                 Color = () => new Color(255, 255, 255, 50) * 0.7f
             });
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<StormLauncher>();
-
         }
 
         public override void SetDefaults()

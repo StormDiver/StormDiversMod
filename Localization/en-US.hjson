@@ -14,7 +14,7 @@ Mods: {
 			Stormtip7: You can build by placing down tiles.
 			Stormtip8: You can mine tiles by mining them.
 			Stormtip9: Break into the Jungle Temple early and steal all the loot, I dare you...
-			Stormtip10: Make sure to lure Derplings into shimmer, they love shimmer baths
+			Stormtip10: Make sure to throw Vile or Vicious Powder onto a Derpling, they love that.
 		}
 
 		//Achievements Mod
@@ -922,7 +922,7 @@ Mods: {
 				Tooltip:
 					'''
 					Makes all guns fire out mini shroomite rockets
-					Increases view range for guns (Right click to zoom out)
+					Increases view range for guns (<right> to zoom out)
 					10% increased ranged damage and critical strike chance
 					'''
 			}
@@ -1017,8 +1017,8 @@ Mods: {
 				DisplayName: Overloaded Storm Coil
 				Tooltip:
 					'''
-					Right click while holding UP to send a lightning portal that follows the cursor and zaps nearby enemies
-					Right click while holding DOWN to return the portal to you
+					<right> while holding UP to send a lightning portal that follows the cursor and zaps nearby enemies
+					<right> while holding DOWN to return the portal to you
 					The portal will only fire lightning if it has a line of sight to you
 					'''
 			}
@@ -2240,8 +2240,8 @@ Mods: {
 				DisplayName: Oil Can
 				Tooltip:
 					'''
-					Left click to fire out a blob of oil that inflicts the oiled debuff onto enemies and town NPCs
-					Right click to set nearby oiled enemies ablaze, consumes 2 cans
+					<left> to fire out a blob of oil that inflicts the oiled debuff onto enemies and town NPCs
+					<right> to set nearby oiled enemies ablaze, consumes 2 cans
 					'Cover your enemies in oil'
 					'''
 			}
@@ -2250,8 +2250,8 @@ Mods: {
 				DisplayName: Endless Oil Can
 				Tooltip:
 					'''
-					Left click to fire out a blob of oil that inflicts the oiled debuff onto enemies and town NPCs
-					Right click to set nearby oiled enemies ablaze
+					<left> to fire out a blob of oil that inflicts the oiled debuff onto enemies and town NPCs
+					<right> to set nearby oiled enemies ablaze
 					Can be used indefinitely
 					'Cover your enemies in oil'
 					'''
@@ -2291,12 +2291,12 @@ Mods: {
 				DisplayName: Super Pain Dummy
 				Tooltip:
 					'''
-					Left click to place a Super Pain Dummy anywhere, a limit of 50 can be placed at a time
-					Right click to remove all placed dummies, dummies are also removed if a boss is alive
+					<left> to place a Super Pain Dummy anywhere, a limit of 50 can be placed at a time
+					<right> to remove all placed dummies, dummies are also removed if a boss is alive
 					Dummies can be targeted by minions/homing projectiles, and can activate any item's special effect
-					Right click in the inventory to change dummy type (Standard/Tough/Broken/Light/Chonky)
-					Shift-Right click to toggle between floating or grounded
-					Ctrl-Right click to change extra attributes for certain types
+					<right> in the inventory to change dummy type (Standard/Tough/Broken/Light/Chonky)
+					Shift-<right> to toggle between floating or grounded
+					Ctrl-<right> to change extra attributes for certain types
 					'''
 			}
 
@@ -2467,7 +2467,7 @@ Mods: {
 				DisplayName: Scavenger's Bazooka
 				Tooltip:
 					'''
-					Hold down left click to load up to 6 missiles, release to fire them in a rapid barrage
+					Hold down <left> to load up to 6 missiles, release to fire them in a rapid barrage
 					Each fired missile in a barrage does slightly more damage than the last
 					Missiles have a slight spread
 					Uses rockets as ammo
@@ -2533,7 +2533,7 @@ Mods: {
 				Tooltip:
 					'''
 					Converts Musket Balls into blood bullets that burst into blood drops upon hitting an enemy
-					Right Click to zoom out
+					<right> to zoom out
 					'''
 			}
 
@@ -2556,7 +2556,7 @@ Mods: {
 				Tooltip:
 					'''
 					Fires bullets at a rate that speeds up over several seconds
-					Right click while firing to launch a cannonball, requires cannonballs as ammo
+					<right> while firing to launch a cannonball, requires cannonballs as ammo
 					'Do what you want 'cause a pirate is free'
 					'''
 			}
@@ -2575,8 +2575,8 @@ Mods: {
 				DisplayName: Stick of Judgment
 				Tooltip:
 					'''
-					Left click to judge enemies in front of you
-					Right click to judge a specfic point dealing much more damage
+					<left> to judge enemies in front of you
+					<right> to judge a specfic point dealing much more damage
 					'Everyone will be judged'
 					'''
 			}
@@ -2619,7 +2619,7 @@ Mods: {
 				Tooltip:
 					'''
 					Summons a lightning orb sentry that rapidly fires lightning bolts at enemies
-					Right click to target a specific enemy
+					<right> to target a specific enemy
 					'''
 			}
 
@@ -2641,8 +2641,8 @@ Mods: {
 				DisplayName: Cursed Spear Shotgun
 				Tooltip:
 					'''
-					Left click to use as a fast spear that ignores 10 defense
-					Right click to fire as a shotgun that fires 4 bullets with low spread
+					<left> to use as a fast spear that ignores 10 defense
+					<right> to fire as a shotgun that fires 4 bullets with low spread
 					Requires bullets as ammo, regular bullets get converted to Cursed Shotgun bullets
 					Every 12 hits on an enemy with a Cursed Shotgun bullet makes the next spear stab deal 2.5x damage
 					'Whose idea was it to strap a shotgun to a spear?'
@@ -2780,7 +2780,7 @@ Mods: {
 				Tooltip:
 					'''
 					The ball can be locked in place after being throw out, slightly increasing its damage range
-					Hold Right click to freely swing the flail around based on your momentum 
+					Hold <right> to freely swing the flail around based on your momentum 
 					'''
 			}
 
@@ -2804,7 +2804,7 @@ Mods: {
 					'''
 					Spins around and knocks enemies away
 					Inflicts Frostbite on enemies
-					Right Click while spinning to reflect sparkling projectiles, has a 2 second cooldown between uses
+					<right> while spinning to reflect sparkling projectiles, has a 2 second cooldown between uses
 					'''
 			}
 
@@ -2839,7 +2839,7 @@ Mods: {
 
 			GladiatorStaff: {
 				DisplayName: Gladiator's Staff
-				Tooltip: Fires out an even spread of 3 sword beams
+				Tooltip: Summons 3 sword beams that quickly accelerate
 			}
 
 			GraniteRifle: {
@@ -2929,7 +2929,7 @@ Mods: {
 				Tooltip:
 					'''
 					Summons a floating Ice Sentry that fires out a stream of ice at nearby enemies that slows them down
-					Right click to target a specific enemy
+					<right> to target a specific enemy
 					'''
 			}
 
@@ -2942,8 +2942,8 @@ Mods: {
 				DisplayName: Icicle Scepter
 				Tooltip:
 					'''
-					Left click to rapidly shoot out damaging icicles
-					Right click to fire out a large spinning icicle that slows down upon striking an enemy
+					<left> to rapidly shoot out damaging icicles
+					<right> to fire out a large spinning icicle that slows down upon striking an enemy
 					Larger icicle consumes more mana and has a slower fire rate
 					'''
 			}
@@ -2962,8 +2962,8 @@ Mods: {
 				DisplayName: Equinox
 				Tooltip:
 					'''
-					Left Click to fire out an essence of light every swing that homes into enemies
-					Right Click to create a large aura of darkness that creates an explosion of darkness on the first struck enemy
+					<left> to fire out an essence of light every swing that homes into enemies
+					<right> to create a large aura of darkness that creates an explosion of darkness on the first struck enemy
 					'Perfectly balanced, as all things should be'
 					'''
 			}
@@ -2997,7 +2997,7 @@ Mods: {
 				Tooltip:
 					'''
 					Throw out spinning sawblades that linger in place and damage enemies
-					Limit of 6 sawblades at a time, right click to remove all thrown sawblades
+					Limit of 6 sawblades at a time, <right> to remove all thrown sawblades
 					'''
 			}
 
@@ -3017,7 +3017,7 @@ Mods: {
 
 			LunarSelenianBlade: {
 				DisplayName: Selenian Blades
-				Tooltip: Spin in place upon striking an enemy
+				Tooltip: Spins in place upon striking an enemy
 			}
 
 			LunarSolarSpin: {
@@ -3025,7 +3025,7 @@ Mods: {
 				Tooltip:
 					'''
 					Spins around with the force of a star, knocking enemies away
-					Right Click while spinning to reflect sparkling projectiles, has a 1 second cooldown between uses
+					<right> while spinning to reflect sparkling projectiles, has a 0.5 second cooldown between uses
 					'''
 			}
 
@@ -3034,7 +3034,7 @@ Mods: {
 				Tooltip:
 					'''
 					Summons a floating Stardust Sentry that launches mini Flow Invaders that home into enemies
-					Right click to target a specific enemy
+					<right> to target a specific enemy
 					'''
 			}
 
@@ -3044,7 +3044,7 @@ Mods: {
 					'''
 					Summons a floating Stardust Portal that fires piercing projectiles at nearby enemies in a burst of 5
 					Each projectile in a burst can target a different enemy
-					Right click to target a specific enemy
+					<right> to target a specific enemy
 					'''
 			}
 
@@ -3061,7 +3061,7 @@ Mods: {
 				DisplayName: Storm Diver Shotgun
 				Tooltip:
 					'''
-					Hold down left click to charge up and increase accuracy, speed, and damage
+					Hold down <left> to charge up and increase accuracy, speed, and damage
 					Gains additional damage, speed, and knockback at max charge
 					Converts Musket Balls into Luminite Bullets at full charge
 					'Stolen from the Legendary Storm Divers'
@@ -3091,11 +3091,11 @@ Mods: {
 				DisplayName: Super Charged Rifle
 				Tooltip:
 					'''
-					Can be charged up by holding down left click
+					Can be charged up by holding down <left>
 					When fully charged, fires a more powerful bullet that deals double knockback and triple damage
 					Converts musket balls to high velocity bullets
 					When fully charged they are converted to a special variant that inflicts confused and has no damage fall off
-					Right Click to zoom out
+					<right> to zoom out
 					'''
 			}
 
@@ -3104,7 +3104,7 @@ Mods: {
 				Tooltip:
 					'''
 					Fires out 8 spikes continuously while spinning and when held out
-					Hold Right click to freely swing the flail around based on your momentum 
+					Hold <right> to freely swing the flail around based on your momentum 
 					'''
 			}
 
@@ -3126,7 +3126,7 @@ Mods: {
 				DisplayName: The Seeker
 				Tooltip:
 					'''
-					Summons explosive bolts that can be guided towards the cursor when holding right click
+					Summons explosive bolts that can be guided towards the cursor when holding <right>
 					Requires Prototype Grenades, purchase more from the Demolitionist
 					'''
 			}
@@ -3150,7 +3150,7 @@ Mods: {
 				Tooltip:
 					'''
 					Summons a floating saucer that rapidly fires defense-piercing lasers at enemies below
-					Right click to target a specific enemy
+					<right> to target a specific enemy
 					'''
 			}
 
@@ -3163,9 +3163,9 @@ Mods: {
 				DisplayName: Sticky Mine Detonator
 				Tooltip:
 					'''
-					Left Click to throw out a Sticky Mine that sticks to surfaces, up to 6 can be thrown out at once
-					Right Click to detonate all the mines
-					Right Click while holding UP to disarm the mines
+					<left> to throw out a Sticky Mine that sticks to surfaces, up to 6 can be thrown out at once
+					<right> to detonate all the mines
+					<right> while holding UP to disarm the mines
 					Can be used to launch yourself into the air, also works on enemies and Town NPCs
 					Requires Sticky Mines as ammo
 					'''
@@ -3175,9 +3175,9 @@ Mods: {
 				DisplayName: Satchel Charge Detonator
 				Tooltip:
 					'''
-					Left Click to throw out a Satchel Charge that sticks to surfaces, only 1 can be thrown out at a time
-					Right Click to detonate the charge
-					Right Click while holding UP to disarm the charge
+					<left> to throw out a Satchel Charge that sticks to surfaces, only 1 can be thrown out at a time
+					<right> to detonate the charge
+					<right> while holding UP to disarm the charge
 					Creates a massive explosion that deals very high damage to enemies and allies alike, and destroys tiles in a large radius
 					Take extreme caution when detonating!
 					Requires Satchel Charges as ammo
@@ -3204,7 +3204,7 @@ Mods: {
 				Tooltip:
 					'''
 					Summons a magma orb sentry that launches bouncing fireballs at enemies
-					Right click to target a specific enemy
+					<right> to target a specific enemy
 					'''
 			}
 
@@ -3261,8 +3261,8 @@ Mods: {
 				Tooltip:
 					'''
 					You went through unimaginable pain to get this, now you can inflict that pain upon your enemies
-					You can also whack enemies on the head with it by right clicking...
-					Right click in your inventory to cycle damage types (make sure to disable autopause)
+					You can also whack enemies on the head with it by <right>ing...
+					<right> in your inventory to cycle damage types (make sure to disable autopause)
 					'''
 			}
 
@@ -3271,8 +3271,8 @@ Mods: {
 				Tooltip:
 					'''
 					Summons multiple Pain skulls in various patterns that seek out enemies and deliver pain
-					You can also whack enemies on the head with it by right clicking...
-					Right click in your inventory to cycle damage types (make sure to disable autopause)
+					You can also whack enemies on the head with it by <right>ing...
+					<right> in your inventory to cycle damage types (make sure to disable autopause)
 					'''
 			}
 
@@ -3318,8 +3318,8 @@ Mods: {
 				DisplayName: The Crescent Rifle
 				Tooltip:
 					'''
-					Left click to swing the scythe creating a large damaging aura that ignores 15 defense
-					Right click to fire the rifle, has a strong recoil when not grounded unless UP or DOWN is held
+					<left> to swing the scythe creating a large damaging aura that ignores 15 defense
+					<right> to fire the rifle, has a strong recoil when not grounded unless UP or DOWN is held
 					Requires bullets as ammo, regular bullets get converted to Rose Bullets
 					Every 10 melee hits on enemies will convert the next bullet to a Rose Bullet that deals triple damage and inflicts Rose Petals
 					'A High Caliber Sniper Scythe, turn your enemies into dust'
@@ -3360,7 +3360,7 @@ Mods: {
 				Tooltip:
 					'''
 					Fires Shroomite Rockets which explode into mushrooms
-					Right click to fire Shroomite Grenades
+					<right> to fire Shroomite Grenades
 					'''
 			}
 
@@ -3370,7 +3370,7 @@ Mods: {
 					'''
 					Damage, velocity, and knockback increases after 50 successive autofire shots
 					Releasing the fire key resets the count
-					Right Click to zoom out
+					<right> to zoom out
 					33% Chance not to consume Ammo
 					'''
 			}
@@ -3468,7 +3468,7 @@ Mods: {
 				Tooltip:
 					'''
 					Summons spectre orbs that orbit around you at varying distances
-					Right click to launch any orbs at their maximum orbital distance towards the cursor
+					<right> to launch any orbs at their maximum orbital distance towards the cursor
 					Can launch the orbs without needing to hold the weapon
 					'''
 			}
@@ -3501,7 +3501,7 @@ Mods: {
 				Tooltip:
 					'''
 					Fires out up to 16 Spiky Bombs that stick to surfaces, the oldest bomb will automatically explode upon firing a 17th one
-					Bombs near the cursor can be detonated by pressing right click, holding down right click while holding the weapon will detonate all bombs
+					Bombs near the cursor can be detonated by pressing <right>, holding down <right> while holding the weapon will detonate all bombs
 					Can be used to launch yourself into the air, also works on enemies and Town NPCs
 					Uses rockets as ammo
 					'''
@@ -3551,7 +3551,7 @@ Mods: {
 				Tooltip:
 					'''
 					Summons a Scandrone sentry that fires 3 piercing scandrone bolts at enemies
-					Right click to target a specific enemy
+					<right> to target a specific enemy
 					'''
 			}
 
@@ -3577,9 +3577,9 @@ Mods: {
 				DisplayName: Nine Lives
 				Tooltip:
 					'''
-					Left Click to use as a spinning weapon, knocking enemies away
-					Right Click to throw both blades in succession
-					Right Click while spinning to reflect sparkling projectiles, has a 2.5 second cooldown between uses
+					<left> to use as a spinning weapon, knocking enemies away
+					<right> to throw both blades in succession
+					<right> while spinning to reflect sparkling projectiles, has a 2.5 second cooldown between uses
 					Receives extra bonuses from the Reaper's List
 					'Pick it up. Pick. It. Up'
 					'''
@@ -3589,9 +3589,9 @@ Mods: {
 				DisplayName: The Last Chance
 				Tooltip:
 					'''
-					Left Click to use as a spinning weapon, knocking enemies away
-					Right Click to throw both blades in succession, 2 sets can be thrown out at once
-					Right Click while spinning to reflect sparkling projectiles, has a 1.5 second cooldown between uses
+					<left> to use as a spinning weapon, knocking enemies away
+					<right> to throw both blades in succession, 2 sets can be thrown out at once
+					<right> while spinning to reflect sparkling projectiles, has a 1.5 second cooldown between uses
 					Receives extra bonuses from the Reaper's List
 					'This is your last chance'
 					'''
@@ -3850,9 +3850,9 @@ Mods: {
 				Tooltip:
 					'''
 					Each shot creates an explosion at the end of the barrel, damaging any enemy within it
-					Left click to fire each barrel in succession, creating a medium sized explosion both times
-					Right click to fire both barrels at once, resulting in a larger, more damaging explosion, and a larger spread of bullets
-					Right clicking while in the air will also propel you backwards
+					<left> to fire each barrel in succession, creating a medium sized explosion both times
+					<right> to fire both barrels at once, resulting in a larger, more damaging explosion, and a larger spread of bullets
+					<right>ing while in the air will also propel you backwards
 					'''
 			}
 
@@ -3947,7 +3947,7 @@ Mods: {
 				Tooltip:
 					'''
 					Hitting enemies charges the bat up to 10 times, only one charge can be obtained per swing
-					Once the bat is fully charged, right click to unleash a powerful swing that always crits and ignores 15 defense
+					Once the bat is fully charged, <right> to unleash a powerful swing that always crits and ignores 15 defense
 					The power swing also inflicts broken which makes enemies take 10% extra damage and 10 damage per second for 5 seconds
 					The power swing will not need to be recharged if no enemies are hit when it is swung
 					"RULES... ARE MADE TO BE BROKEN!"
@@ -4125,7 +4125,7 @@ Mods: {
 				DisplayName: Pain Ticket
 				Tooltip:
 					'''
-					Right click to pull
+					<right> to pull
 					You'll have a 1 in 90 chance to get a 50% chance at pulling the Legendary Golden Pain Mask [i:StormDiversMod/TheGoldenPainMask], has a hard pity of 90
 					- Failing the 50% chance, you'll get a regular pain mask but your next Golden Pain is guaranteed
 					Failing that, you'll have a 1 in 10 chance to pull an uncommon item, has a hard pity of 10
@@ -4168,6 +4168,21 @@ Mods: {
 					Minions and other auto-aiming items can also be manually aimed, but do not get overclocked
 					Cannot be used as an item if one is already equipped
 					'''
+			}
+
+			TeleportBlade: {
+				DisplayName: Lightning Blade
+				Tooltip:
+					'''
+					<left> to attack enemies, every 10 hits gains one teleport charge, up to 3 charges total
+					With any charges press <right> to fire out a lightning portal, if it hits an enemy you'll be teleported to it's location, releasing a lightning explosion and consuming a charge
+					Holding UP while pressing <right> will make you switch places with the enemy when the portal hits, also consuming a charge
+					'''
+			}
+
+			TrafficCone: {
+				DisplayName: Traffic Cone
+				Tooltip: "'Reject humanity, become cone'"
 			}
 		}
 
@@ -4646,6 +4661,12 @@ Mods: {
 			VoidProj.DisplayName: Giant Void
 			VoidProj2.DisplayName: Void Proj2
 			VoidSuitcaseProj.DisplayName: Cunning Void Suitcase
+			SolarSpinProj2.DisplayName: Blazing Star
+			TeleportBladeAura.DisplayName: Lightning Blade
+			TeleportSparkProj.DisplayName: Lightning Portal
+			TeleportSparkProj2.DisplayName: Lightning Spark
+			TeleportSparkProj3.DisplayName: Lightning Explosion
+			TeleportBlade2Aura.DisplayName: Teleport Blade2 Aura
 		}
 
 		Tiles: {

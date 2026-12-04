@@ -15,7 +15,6 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.DataStructures;
 
 namespace StormDiversMod.NPCs.Boss
-
 {
     public class AridBossMinion : ModNPC
     {
@@ -94,8 +93,47 @@ namespace StormDiversMod.NPCs.Boss
             }
         }
         
+        //===============AI fields================
+        //NPC.ai[1] = X postion
+        //NPC.ai[2] = Y postion
+        //NPC.localAI[0] = Shootime
+        //NPC.localAI[1] = Rotation
+        //NPC.LocalAI[2] = Direction
+        //========================================
+        float PositionX
+        {
+            get => NPC.ai[1];
+            set => NPC.ai[1] = value;
+        }
+        float PositionY
+        {
+            get => NPC.ai[2];
+            set => NPC.ai[2] = value;
+        }
+        int ShootTimer
+        {
+            get => (int)NPC.localAI[0];
+            set => NPC.localAI[0] = value;
+        }
+        int Rotation
+        {
+            get => (int)NPC.localAI[1];
+            set => NPC.localAI[1] = value;
+        }
+        int Direction
+        {
+            get => (int)NPC.localAI[2];
+            set => NPC.localAI[2] = value;
+        }
         bool shooting;
-        public override void OnSpawn(IEntitySource source)
+        float speed = 9;
+        float inertia = 40;
+        float distanceToIdlePosition; //distance to player
+        float extravel;
+
+        int clamteadmg = 100;
+		
+		 public override void OnSpawn(IEntitySource source)
         {
             for (int i = 0; i < 50; i++)
             {
@@ -107,15 +145,10 @@ namespace StormDiversMod.NPCs.Boss
                 Main.dust[dust2].noGravity = true;
             }
 
-            NPC.localAI[1] = Main.rand.Next(0, 360); //Rotation
-            NPC.localAI[2] = Main.rand.Next(0, 2); //Distance
+            Rotation = Main.rand.Next(0, 360); //Rotation
+            Direction = Main.rand.Next(0, 2); //Direction
         }
-        float speed = 9;
-        float inertia = 40;
-        float distanceToIdlePosition; //distance to player
-        float extravel;
-
-        int clamteadmg = 100;
+		
         public override void AI()
         {
             if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod))
@@ -138,18 +171,11 @@ namespace StormDiversMod.NPCs.Boss
                 NPC.boss = true; //prevent despawn
             }
             NPC.damage = 0;
-            //===============AI fields================
-            //NPC.ai[1] = X postion
-            //NPC.ai[2] = Y postion
-            //NPC.localAI[0] = Shootime
-            //NPC.localAI[1] = Rotation
-            //NPC.LocalAI[2] = Direction
-
-            //========================================
+           
 
             NPC.noTileCollide = true;
           
-            NPC.localAI[0]++;//Shoot time
+            ShootTimer++;//Shoot time
             NPC.rotation = NPC.velocity.X / 50;
             if (NPC.target < 0 || NPC.target == 255 || Main.player[NPC.target].dead || !Main.player[NPC.target].active)
             {
@@ -159,24 +185,23 @@ namespace StormDiversMod.NPCs.Boss
 
             if (!player.dead)
             {
-                if (NPC.localAI[2] == 0)//Direction 
+                if (Direction == 0)//Direction 
                 {
-                    NPC.localAI[1] -= 2;
+                    Rotation -= 2;
                 }
                 else
                 {
-                    NPC.localAI[1] += 2;
-
+                    Rotation += 2;
                 }
-                double deg = (NPC.localAI[1]);
+                double deg = (Rotation);
                 double rad = deg * (Math.PI / 180);
                 double dist = 150; //Distance away from the player
 
                 //position
-                NPC.ai[1] = (int)(Math.Cos(rad) * dist); //X pos
-                NPC.ai[2] = (int)(Math.Sin(rad) * dist); //Y pos
+                PositionX = (int)(Math.Cos(rad) * dist); //X pos
+                PositionY = (int)(Math.Sin(rad) * dist); //Y pos
 
-                Vector2 idlePosition = player.Center + new Vector2(NPC.ai[1], NPC.ai[2]);
+                Vector2 idlePosition = player.Center + new Vector2(PositionX, PositionY);
                 Vector2 vectorToIdlePosition = idlePosition - NPC.Center;
                 //distanceToIdlePosition = vectorToIdlePosition.Length();
 
@@ -208,7 +233,6 @@ namespace StormDiversMod.NPCs.Boss
             else
             {
                 NPC.rotation = 0;
-
 
                 if (NPC.velocity.Y < 25)
                 {
@@ -245,7 +269,7 @@ namespace StormDiversMod.NPCs.Boss
                     extravel = 0;
                 }
 
-                if (NPC.localAI[0] >= 100)
+                if (ShootTimer >= 100)
                 {                
                     float speedY = -2f;
                     Vector2 dustspeed = new Vector2(0, speedY).RotatedByRandom(MathHelper.ToRadians(360));
@@ -256,7 +280,7 @@ namespace StormDiversMod.NPCs.Boss
                     int dust2 = Dust.NewDust(NPC.Center, 0, 0, 55, dustvelocity.X + NPC.velocity.X, dustvelocity.Y + NPC.velocity.Y, 100, default, 1f);
                     Main.dust[dust2].noGravity = true;
                 }
-                if (NPC.localAI[0] >= 120)
+                if (ShootTimer >= 120)
                 {
                     shooting = true;
 
@@ -286,12 +310,12 @@ namespace StormDiversMod.NPCs.Boss
                         }
                     }
                                       
-                    NPC.localAI[0] = 0;
+                    ShootTimer = 0;
                 }
             }
             else
             {
-                NPC.localAI[0] = 70;
+                ShootTimer = 70;
                 shooting = false;
 
             }

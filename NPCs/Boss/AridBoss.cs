@@ -126,6 +126,56 @@ namespace StormDiversMod.NPCs.Boss
                 }
             }
         }
+        //===============AI fields================
+        //NPC.ai[0] = time until next attack
+        //NPC.ai[1] = X postion
+        //NPC.ai[2] = Y postion
+        //NPC.ai[3] = Phase
+        //NPC.localAI[0] = Shoottime
+        //NPC.localAI[1] = death counter despawn
+        //NPC.LocalAI[2 and 3] = (Attack dependant)
+        //========================================
+        int PhaseTimer
+        {
+            get => (int)NPC.ai[0];
+            set => NPC.ai[0] = value;
+        }
+        float PositionX
+        {
+            get => NPC.ai[1];
+            set => NPC.ai[1] = value;
+        }
+        float PositionY
+        {
+            get => NPC.ai[2];
+            set => NPC.ai[2] = value;
+        }
+        int AttackPhase
+        {
+            get => (int)NPC.ai[3];
+            set => NPC.ai[3] = value;
+        }
+        int ShootTimer
+        {
+            get => (int)NPC.localAI[0];
+            set => NPC.localAI[0] = value;
+        }
+        int DespawnTimer
+        {
+            get => (int)NPC.localAI[1];
+            set => NPC.localAI[1] = value;
+        }
+        int Rotation
+        {
+            get => (int)NPC.localAI[2];
+            set => NPC.localAI[2] = value;
+        }
+        int Direction
+        {
+            get => (int)NPC.localAI[3];
+            set => NPC.localAI[3] = value;
+        }
+
         float speed = 10;
         float inertia = 40;
         float distanceToIdlePosition; //distance to movement positon
@@ -161,9 +211,9 @@ namespace StormDiversMod.NPCs.Boss
         {
             if (!deathani)
             {
-                NPC.ai[3] = 0;
-                NPC.ai[0] = 0;
-                NPC.localAI[0] = 0;//Reset all ai values
+                AttackPhase = 0;
+                PhaseTimer = 0;
+                ShootTimer = 0;//Reset all ai values
 
                 NPC.damage = 0;
                 NPC.life = 1;
@@ -198,16 +248,7 @@ namespace StormDiversMod.NPCs.Boss
                 NPC.position += NPC.netOffset;
                 NPC.position -= NPC.netOffset;
             }
-            //===============AI fields================
-            //NPC.ai[0] = time until next attack
-            //NPC.ai[1] = X postion
-            //NPC.ai[2] = Y postion
-            //NPC.ai[3] = Phase
-            //NPC.localAI[0] = Shootime
-            //NPC.localAI[1] = death counter despawn
-            //NPC.LocalAI[2 and 3] = (Attack dependant)
-
-            //========================================
+           
             if (NPC.target < 0 || NPC.target == 255 || Main.player[NPC.target].dead || !Main.player[NPC.target].active)
             {
                 NPC.TargetClosest();
@@ -227,7 +268,7 @@ namespace StormDiversMod.NPCs.Boss
             {
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    Vector2 idlePosition = player.Center + new Vector2(NPC.ai[1], NPC.ai[2]);
+                    Vector2 idlePosition = player.Center + new Vector2(PositionX, PositionY);
                     Vector2 vectorToIdlePosition = idlePosition - NPC.Center;
                     distanceToIdlePosition = vectorToIdlePosition.Length();
 
@@ -244,7 +285,7 @@ namespace StormDiversMod.NPCs.Boss
              
             }         
 
-            if (NPC.ai[3] == 0 || player.dead) //what way to face
+            if (AttackPhase == 0 || player.dead) //what way to face
             {
                 if (NPC.velocity.X > 0.1f)
                 {
@@ -271,7 +312,7 @@ namespace StormDiversMod.NPCs.Boss
             //====================================================================================================================================================
             distance = Vector2.Distance(player.Center, NPC.Center);
 
-            if (distance > 10000 && NPC.ai[3] != 0)// Despawn if too far away
+            if (distance > 10000 && AttackPhase != 0)// Despawn if too far away
             {
                 NPC.active = false;
             }
@@ -280,13 +321,13 @@ namespace StormDiversMod.NPCs.Boss
             {
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    NPC.ai[0] = 180;
-                    NPC.localAI[0] = 0;//Reset all ai values
-                    NPC.localAI[2] = 0; 
-                    NPC.localAI[3] = 0; 
+                    PhaseTimer = 180;
+                    ShootTimer = 0;//Reset all ai values
+                    Rotation = 0; 
+                    Direction = 0; 
 
                     NPC.velocity *= 0;
-                    NPC.ai[3] = 0;
+                    AttackPhase = 0;
                     NPC.netUpdate = true;
                 }
                 if (Main.netMode != NetmodeID.Server)//Drop some gore when changing phase
@@ -304,7 +345,7 @@ namespace StormDiversMod.NPCs.Boss
 
             if (player.dead && !deathani)//When player is dead fly down
             {
-                NPC.ai[3] = 0;
+                AttackPhase = 0;
 
                 if (NPC.velocity.Y < 25)
                 {
@@ -317,28 +358,28 @@ namespace StormDiversMod.NPCs.Boss
 
                 NPC.EncourageDespawn(60);
 
-                NPC.localAI[1]++;
-                if (NPC.localAI[1] > 240)
+                DespawnTimer++;
+                if (DespawnTimer > 240)
                 {
                     NPC.active = false;
                 }
             }
             else
             {
-                NPC.localAI[1] = 0;
+                DespawnTimer = 0;
             }
             //________________________________________________________________________
             if (deathani) //DEATH ANIMATION=============================================================
             {
                 NPC.dontTakeDamage = true;
-                NPC.ai[0]++;
+                PhaseTimer++;
                 NPC.frameCounter++;
                 NPC.position.X += Main.rand.Next(-1, 2);
                 NPC.position.Y += Main.rand.Next(-1, 2);
 
                 NPC.rotation = NPC.velocity.X / 50;
                 NPC.velocity *= 0.95f;
-                if (NPC.ai[0] == 1)
+                if (PhaseTimer == 1)
                 {
                     for (int i = 0; i < 2; i++)
                     {
@@ -361,7 +402,7 @@ namespace StormDiversMod.NPCs.Boss
 
                     }
                 }
-                if (NPC.ai[0] % 12 == 0)
+                if (PhaseTimer % 12 == 0)
                 {
                     int xprojpos = Main.rand.Next(-25, 25);
                     int yprojpos = Main.rand.Next(-40, 40);
@@ -384,7 +425,7 @@ namespace StormDiversMod.NPCs.Boss
                     SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.75f, MaxInstances = -1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, NPC.Center);
 
                 }
-                if (NPC.ai[0] >= 180)
+                if (PhaseTimer >= 180)
                 {
                     NPC.life = 0;
                     NPC.HitEffect(0, 0);
@@ -416,11 +457,11 @@ namespace StormDiversMod.NPCs.Boss
 
             if (!player.dead && !deathani)//begin AI
             {
-                if (NPC.ai[3] == 0) //No attacks when first summoned
+                if (AttackPhase == 0) //No attacks when first summoned
                 {
 
-                    NPC.ai[1] = 0;
-                    NPC.ai[2] = -150;
+                    PositionX = 0;
+                    PositionY = -150;
                     if (distanceToIdlePosition > 300f)
                     {
                         // Speed up the boss if it's away from the player
@@ -443,26 +484,26 @@ namespace StormDiversMod.NPCs.Boss
 
                     }
 
-                    NPC.ai[0]++;  //count to first attack               
-                    if (NPC.ai[0] >= 300 && Main.netMode != NetmodeID.MultiplayerClient) //Change to first attack
+                    PhaseTimer++;  //count to first attack               
+                    if (PhaseTimer >= 300 && Main.netMode != NetmodeID.MultiplayerClient) //Change to first attack
                     {
-                        NPC.ai[3]++;
+                        AttackPhase++;
 
-                        NPC.ai[0] = 0;
+                        PhaseTimer = 0;
                         NPC.netUpdate = true;
                     }
                 }
 
                 Attacks(player); //All attacks are in this hook
 
-                if (NPC.ai[3] >= 7) //go back to first attack if value somehow goes over 7
+                if (AttackPhase >= 7) //go back to first attack if value somehow goes over 7
                 {
-                    NPC.ai[3] = 1;
+                    AttackPhase = 1;
                 }
             }          
 
             //DEBUG
-           /*var dustt = Dust.NewDustDirect(new Vector2(player.Center.X + NPC.ai[1], player.Center.Y + NPC.ai[2]), 0, 0, 138);
+           /*var dustt = Dust.NewDustDirect(new Vector2(player.Center.X + PositionX, player.Center.Y + PositionY), 0, 0, 138);
             dustt.velocity *= 0;
             dustt.noGravity = true;*/
         }
@@ -479,9 +520,9 @@ namespace StormDiversMod.NPCs.Boss
             {
                 extravel = 0;
             }
-            if (NPC.ai[3] == 1) //Attack 1, sweep over player firing sandblasts, only explode below half life
+            if (AttackPhase == 1) //Attack 1, sweep over player firing sandblasts, only explode below half life
             {
-                //NPC.localAI[2] = Side;
+                //Direction = Side;
 
                 NPC.dontTakeDamage = false;
                 if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -501,47 +542,47 @@ namespace StormDiversMod.NPCs.Boss
                     NPC.netUpdate = true;
                 }
 
-                NPC.ai[0]++;
+                PhaseTimer++;
                
-                if (NPC.ai[0] == 1)//Xpos
+                if (PhaseTimer == 1)//Xpos
                 {
                     if (Main.netMode != NetmodeID.MultiplayerClient)
                     {
                         if (NPC.position.X > player.position.X)
                         {
-                            NPC.ai[1] = -300;
+                            PositionX = -300;
 
-                            NPC.localAI[2] = 1; //Move to right;
+                            Direction = 1; //Move to right;
                         }
                         else
                         {
-                            NPC.ai[1] = 300;
+                            PositionX = 300;
 
-                            NPC.localAI[2] = 0; //Move to left;
+                            Direction = 0; //Move to left;
                         }
                         NPC.netUpdate = true;
                     }
                 }
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    if (NPC.localAI[2] == 1)//Move depending on picked side
+                    if (Direction == 1)//Move depending on picked side
                     {
-                        NPC.ai[1] -= 3;
+                        PositionX -= 3;
 
-                        if (NPC.ai[1] <= -300)
+                        if (PositionX <= -300)
                         {
-                            NPC.localAI[2] = 0; //Move to left;
+                            Direction = 0; //Move to left;
                         }
                     }
                     else
                     {
-                        NPC.ai[1] += 3;
-                        if (NPC.ai[1] >= 300)
+                        PositionX += 3;
+                        if (PositionX >= 300)
                         {
-                            NPC.localAI[2] = 1; //Move to right;
+                            Direction = 1; //Move to right;
                         }
                     }
-                    NPC.ai[2] = -300;
+                    PositionY = -300;
                     NPC.netUpdate = true;
                 }
                 if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -580,8 +621,8 @@ namespace StormDiversMod.NPCs.Boss
                     projcount = 1;
                 }
 
-                NPC.localAI[0]++;
-                if (NPC.localAI[0] > 55 || (halflife && NPC.localAI[0] > 30)) //telegraphing
+                ShootTimer++;
+                if (ShootTimer > 55 || (halflife && ShootTimer > 30)) //telegraphing
                 {
                     float speedY = -3f;
                     Vector2 dustspeed = new Vector2(0, speedY).RotatedByRandom(MathHelper.ToRadians(360));
@@ -592,7 +633,7 @@ namespace StormDiversMod.NPCs.Boss
                     int dust2 = Dust.NewDust(NPC.Center, 0, 0, 55, dustvelocity.X + NPC.velocity.X, dustvelocity.Y + NPC.velocity.Y, 100, default, 1f);
                     Main.dust[dust2].noGravity = true;
                 }
-                if (NPC.localAI[0] > 75 || (halflife && NPC.localAI[0] > 50))
+                if (ShootTimer > 75 || (halflife && ShootTimer > 50))
                 {
                     animateattack = true;
                     SoundEngine.PlaySound(SoundID.Item20 with { Volume = 1.5f, Pitch = 00f }, NPC.Center);
@@ -628,43 +669,43 @@ namespace StormDiversMod.NPCs.Boss
                             }
                         }
                     }
-                    NPC.localAI[0] = 0;
+                    ShootTimer = 0;
                 }
 
-                if (NPC.ai[0] > (600 + Main.rand.Next(300)) && Main.netMode != NetmodeID.MultiplayerClient)
+                if (PhaseTimer > (600 + Main.rand.Next(300)) && Main.netMode != NetmodeID.MultiplayerClient)
                 //Change to next attack
                 {
-                    NPC.localAI[0] = 0;//Reset all ai values
-                    NPC.localAI[2] = 0;
-                    NPC.localAI[3] = 0;
+                    ShootTimer = 0;//Reset all ai values
+                    Rotation = 0;
+                    Direction = 0;
 
 
-                    NPC.ai[3]++;
-                    NPC.ai[0] = 0;
+                    AttackPhase++;
+                    PhaseTimer = 0;
                     NPC.netUpdate = true;
                 }
             }
         
             //________________________________________________________________________________________________________________________
-            if (NPC.ai[3] == 2)//attack 2, fly next to play and throw out knives, faster firing below half health
+            if (AttackPhase == 2)//attack 2, fly next to play and throw out knives, faster firing below half health
             {
-                NPC.ai[0]++;
+                PhaseTimer++;
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    NPC.ai[2] = -100; //Ypos
+                    PositionY = -100; //Ypos
                     NPC.netUpdate = true;
                 }
-                if (NPC.ai[0] == 1)//Xpos
+                if (PhaseTimer == 1)//Xpos
                 {
                     if (Main.netMode != NetmodeID.MultiplayerClient)
                     {
                         if (NPC.position.X > player.position.X)
                         {
-                            NPC.ai[1] = 450;                        
+                            PositionX = 450;                        
                         }
                         else
                         {
-                            NPC.ai[1] = -450;
+                            PositionX = -450;
                         }
                         NPC.netUpdate = true;
                     }
@@ -705,10 +746,10 @@ namespace StormDiversMod.NPCs.Boss
                     projvelocity = 10f;
                     projcount = 3;
                 }
-                if (NPC.ai[0] > 90)
+                if (PhaseTimer > 90)
                 {
-                    NPC.localAI[0]++;
-                    if (NPC.localAI[0] > 55 || (halflife && NPC.localAI[0] > 30))
+                    ShootTimer++;
+                    if (ShootTimer > 55 || (halflife && ShootTimer > 30))
                     {
                         float speedY = -3f;
                         Vector2 dustspeed = new Vector2(0, speedY).RotatedByRandom(MathHelper.ToRadians(360));
@@ -721,7 +762,7 @@ namespace StormDiversMod.NPCs.Boss
                         Main.dust[dust2].noGravity = true;
                     }
 
-                    if (NPC.localAI[0] > 75 || (halflife && NPC.localAI[0] > 50))
+                    if (ShootTimer > 75 || (halflife && ShootTimer > 50))
                     {
                         animateattack = true;
                         SoundEngine.PlaySound(SoundID.Item17 with { Volume = 1f, Pitch = 0f }, NPC.Center);
@@ -749,40 +790,40 @@ namespace StormDiversMod.NPCs.Boss
                                 ModContent.ProjectileType<NPCs.NPCProjs.AridBossShardProj>(), projdamage, 1);
                             }
                         }
-                        NPC.localAI[0] = 0;
+                        ShootTimer = 0;
                     }
                 }
 
-                if (NPC.ai[0] > (450 + Main.rand.Next(150)) && Main.netMode != NetmodeID.MultiplayerClient)
+                if (PhaseTimer > (450 + Main.rand.Next(150)) && Main.netMode != NetmodeID.MultiplayerClient)
                 //Change to next attack
                 {
-                    NPC.localAI[0] = 0;//Reset all ai values
-                    NPC.localAI[2] = 0;
-                    NPC.localAI[3] = 0;
+                    ShootTimer = 0;//Reset all ai values
+                    Rotation = 0;
+                    Direction = 0;
 
-                    NPC.ai[3]++;
-                    NPC.ai[0] = 0;
+                    AttackPhase++;
+                    PhaseTimer = 0;
                     NPC.netUpdate = true;
                 }
 
             }
             //________________________________________________________________________________________________________________________
-            if (NPC.ai[3] == 3)//attack 3, fly near player with flame thrower (Half life only)
+            if (AttackPhase == 3)//attack 3, fly near player with flame thrower (Half life only)
             {
                 if (!halflife)
                 {
-                    NPC.ai[3]++;
+                    AttackPhase++;
                 }
-                NPC.ai[0]++;
+                PhaseTimer++;
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    NPC.ai[1] = 0; //Xpos
-                    NPC.ai[2] = 0; //Ypos
+                    PositionX = 0; //Xpos
+                    PositionY = 0; //Ypos
                     NPC.netUpdate = true;
                 }
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    if (NPC.ai[0] <= 60)
+                    if (PhaseTimer <= 60)
                     {
                         speed = 0f;
                         inertia = 10f;
@@ -814,7 +855,7 @@ namespace StormDiversMod.NPCs.Boss
                     projvelocity = 2.5f;
 
                 }
-                if (NPC.ai[0] < 90)
+                if (PhaseTimer < 90)
                 {
                     float speedY = -6f;
 
@@ -823,11 +864,11 @@ namespace StormDiversMod.NPCs.Boss
                     int dust2 = Dust.NewDust(NPC.Center, 0, 0, 55, dustspeed.X, dustspeed.Y, 100, default, 1f);
                     Main.dust[dust2].noGravity = true;
                 }
-                if (NPC.ai[0] >= 90)
+                if (PhaseTimer >= 90)
                 {
-                    NPC.localAI[0]++;
+                    ShootTimer++;
 
-                    if (NPC.localAI[0] > 5)
+                    if (ShootTimer > 5)
                     {
                         animateattack = true;
                         SoundEngine.PlaySound(SoundID.Item13 with { Volume = 1f, Pitch = 0f }, NPC.Center);
@@ -843,32 +884,32 @@ namespace StormDiversMod.NPCs.Boss
                                 ModContent.ProjectileType<NPCs.NPCProjs.AridBossFlameProj>(), projdamage, 1);
 
                         }
-                        NPC.localAI[0] = 0;
+                        ShootTimer = 0;
                     }
                 }
 
-                if (NPC.ai[0] > (360) && Main.netMode != NetmodeID.MultiplayerClient)
+                if (PhaseTimer > (360) && Main.netMode != NetmodeID.MultiplayerClient)
                 //Change to next attack
                 {
-                    NPC.localAI[0] = 0;//Reset all ai values
-                    NPC.localAI[2] = 0;
-                    NPC.localAI[3] = 0;
+                    ShootTimer = 0;//Reset all ai values
+                    Rotation = 0;
+                    Direction = 0;
 
 
-                    NPC.ai[3]++;
-                    NPC.ai[0] = 0;
+                    AttackPhase++;
+                    PhaseTimer = 0;
                     NPC.netUpdate = true;
                 }
 
             }
             //________________________________________________________________________________________________________________________
-            if (NPC.ai[3] == 4)//attack 4, summon minions
+            if (AttackPhase == 4)//attack 4, summon minions
             {           
-                 NPC.ai[0]++;
+                 PhaseTimer++;
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    NPC.ai[1] = 0; //Xpos
-                    NPC.ai[2] = 0; //Ypos
+                    PositionX = 0; //Xpos
+                    PositionY = 0; //Ypos
                     NPC.netUpdate = true;
                 }
 
@@ -892,7 +933,7 @@ namespace StormDiversMod.NPCs.Boss
                 {
                     projcount = 2;
                 }
-                if (NPC.ai[0] <= 90)
+                if (PhaseTimer <= 90)
                 {
                     float speedY = -6f;
 
@@ -902,7 +943,7 @@ namespace StormDiversMod.NPCs.Boss
                     Main.dust[dust2].noGravity = true;
                 }
 
-                if (NPC.ai[0] == 60)
+                if (PhaseTimer == 60)
                 {
                     animateattack = true;
                     SoundEngine.PlaySound(SoundID.NPCDeath6 with { Volume = 1f, Pitch = 0.2f }, NPC.Center);
@@ -930,60 +971,57 @@ namespace StormDiversMod.NPCs.Boss
                     }
                 }
 
-                if (NPC.ai[0] > (90) && Main.netMode != NetmodeID.MultiplayerClient)
+                if (PhaseTimer > (90) && Main.netMode != NetmodeID.MultiplayerClient)
                 //Change to next attack
                 {
                     SoundEngine.PlaySound(SoundID.Item45 with { Volume = 1f, Pitch = 0.25f }, NPC.Center);
 
-                    NPC.localAI[0] = 0;//Reset all ai values
-                    NPC.localAI[2] = 0;
-                    NPC.localAI[3] = 0;
+                    ShootTimer = 0;//Reset all ai values
+                    Rotation = 0;
+                    Direction = 0;
 
-                    NPC.ai[3]++;
+                    AttackPhase++;
                     
 
-                    NPC.ai[0] = 0;
+                    PhaseTimer = 0;
                     NPC.netUpdate = true;
                 }
 
             }
             //_______________________________________________
-            if (NPC.ai[3] == 5)//attack 5, orbit player until minions are defeated, fires sand blasts below half health
+            if (AttackPhase == 5)//attack 5, orbit player until minions are defeated, fires sand blasts below half health
             {
-                //NPC.localAI[2] = rotation
-                //NPC.localAI[3] = rotation direction
-
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    if (NPC.localAI[3] == 0)//Loop round once then switc direction
+                    if (Direction == 0)//Loop round once then switc direction
                     {
-                        NPC.localAI[2]++;//rotation
+                        Rotation++;//rotation
 
-                        if (NPC.localAI[2] >= 550)
+                        if (Rotation >= 550)
                         {
-                            NPC.localAI[3] = 1; //Rotate anti clockwise;
+                            Direction = 1; //Rotate anti clockwise;
                         }
                     }
                     else
                     {
-                        NPC.localAI[2]--;//rotation
-                        if (NPC.localAI[2] <= 0)
+                        Rotation--;//rotation
+                        if (Rotation <= 0)
                         {
-                            NPC.localAI[3] = 0; //Rotate clockwise;
+                            Direction = 0; //Rotate clockwise;
                         }
                     }
                     NPC.netUpdate = true;
                 }
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    double deg = (NPC.localAI[2]);
+                    double deg = (Rotation);
                     double rad = deg * (Math.PI / 180);
                     double dist = 400; //Distance away from the player
 
                     //position
 
-                    NPC.ai[1] = (int)(Math.Cos(rad) * dist);
-                    NPC.ai[2] = (int)(Math.Sin(rad) * dist);
+                    PositionX = (int)(Math.Cos(rad) * dist);
+                    PositionY = (int)(Math.Sin(rad) * dist);
                     NPC.netUpdate = true;
                 }
                 if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -1029,8 +1067,8 @@ namespace StormDiversMod.NPCs.Boss
                 {
                     if (distance > 200) // no firing if near player
                     {
-                        NPC.localAI[0]++;
-                        if (NPC.localAI[0] > 50) //telegraphing
+                        ShootTimer++;
+                        if (ShootTimer > 50) //telegraphing
                         {
                             float speedY = -3f;
                             Vector2 dustspeed = new Vector2(0, speedY).RotatedByRandom(MathHelper.ToRadians(360));
@@ -1041,7 +1079,7 @@ namespace StormDiversMod.NPCs.Boss
                             int dust2 = Dust.NewDust(NPC.Center, 0, 0, 55, dustvelocity.X + NPC.velocity.X, dustvelocity.Y + NPC.velocity.Y, 100, default, 1f);
                             Main.dust[dust2].noGravity = true;
                         }
-                        if (NPC.localAI[0] > 75)
+                        if (ShootTimer > 75)
                         {
                             animateattack = true;
                             SoundEngine.PlaySound(SoundID.Item20 with { Volume = 1f, Pitch = 0.5f }, NPC.Center);
@@ -1064,7 +1102,7 @@ namespace StormDiversMod.NPCs.Boss
                                     ModContent.ProjectileType<NPCs.NPCProjs.AridBossSandProj>(), projdamage, 0);
 
                             }
-                            NPC.localAI[0] = 0;
+                            ShootTimer = 0;
                         }
                     }
                 }
@@ -1093,26 +1131,26 @@ namespace StormDiversMod.NPCs.Boss
 
                 if (NPC.CountNPCS(ModContent.NPCType<AridBossMinion>()) == 0) // 60 seconds after last minion killed next attack
                 {
-                    NPC.ai[0]++;
+                    PhaseTimer++;
                 }
-                if (NPC.ai[0] >= 60 && Main.netMode != NetmodeID.MultiplayerClient)
+                if (PhaseTimer >= 60 && Main.netMode != NetmodeID.MultiplayerClient)
                 {
                     SoundEngine.PlaySound(SoundID.Item45 with { Volume = 1f, Pitch = -0.3f }, NPC.Center);
 
                     NPC.dontTakeDamage = false;
 
-                    NPC.localAI[0] = 0;//Reset all ai values
-                    NPC.localAI[2] = 0;
-                    NPC.localAI[3] = 0;
+                    ShootTimer = 0;//Reset all ai values
+                    Rotation = 0;
+                    Direction = 0;
 
-                    NPC.ai[3]++;
+                    AttackPhase++;
 
-                    NPC.ai[0] = 0;
+                    PhaseTimer = 0;
                     NPC.netUpdate = true;
                 }
             }
             //______________________________________
-            if (NPC.ai[3] == 6) //attack 6, summon dust above player that falls down, halflife only
+            if (AttackPhase == 6) //attack 6, summon dust above player that falls down, halflife only
             {
                 NPC.dontTakeDamage = false;
                 if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -1133,13 +1171,13 @@ namespace StormDiversMod.NPCs.Boss
                 }
                 if (!halflife)
                 {
-                    NPC.ai[3] = 1;
+                    AttackPhase = 1;
                 }
-                NPC.ai[0]++;
+                PhaseTimer++;
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    NPC.ai[1] = 0; //Xpos
-                    NPC.ai[2] = -300; //Ypos
+                    PositionX = 0; //Xpos
+                    PositionY = -300; //Ypos
                     NPC.netUpdate = true;
                 }
                 if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -1179,10 +1217,10 @@ namespace StormDiversMod.NPCs.Boss
                     projcount = 2;
 
                 }
-                if (NPC.ai[0] > 120 && NPC.ai[0] <= 600)
+                if (PhaseTimer > 120 && PhaseTimer <= 600)
                 {
-                    NPC.localAI[0]++;
-                    if (NPC.localAI[0] > 20) //telegraphing
+                    ShootTimer++;
+                    if (ShootTimer > 20) //telegraphing
                     {
                         float speedY = -3f;
                         Vector2 dustspeed = new Vector2(0, speedY).RotatedByRandom(MathHelper.ToRadians(360));
@@ -1192,7 +1230,7 @@ namespace StormDiversMod.NPCs.Boss
                         int dust2 = Dust.NewDust(NPC.Center, 0, 0, 55, 0 + NPC.velocity.X, projvelocity + NPC.velocity.Y, 100, default, 1f);
                         Main.dust[dust2].noGravity = true;
                     }
-                    if (NPC.localAI[0] > 50)
+                    if (ShootTimer > 50)
                     {
                         animateattack = true;
                         SoundEngine.PlaySound(SoundID.Item20 with { Volume = 1.5f, Pitch = 00f }, NPC.Center);
@@ -1219,20 +1257,20 @@ namespace StormDiversMod.NPCs.Boss
                               ModContent.ProjectileType<NPCs.NPCProjs.AridBossSandProj>(), projdamage, 1, Main.myPlayer, 0, 2);
                         Main.projectile[projid2].timeLeft = 120;
 
-                        NPC.localAI[0] = 0;
+                        ShootTimer = 0;
                     }
                 }
-                if (NPC.ai[0] > (700) && Main.netMode != NetmodeID.MultiplayerClient)
+                if (PhaseTimer > (700) && Main.netMode != NetmodeID.MultiplayerClient)
                 //Change to next attack
                 {
-                    NPC.localAI[0] = 0;//Reset all ai values
-                    NPC.localAI[2] = 0;
-                    NPC.localAI[3] = 0;
+                    ShootTimer = 0;//Reset all ai values
+                    Rotation = 0;
+                    Direction = 0;
 
-                    //NPC.ai[3]++;
-                    NPC.ai[3] = 1;
+                    //AttackPhase++;
+                    AttackPhase = 1;
 
-                    NPC.ai[0] = 0;
+                    PhaseTimer = 0;
                     NPC.netUpdate = true;
                 }
             }

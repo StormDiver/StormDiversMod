@@ -4156,6 +4156,21 @@ Mods: {
 					如果已装备同类物品，则无法再次使用。
 					'''
 			}
+
+			TeleportBlade: {
+				// DisplayName: Lightning Blade
+				/* Tooltip:
+					'''
+					<left> to attack enemies, every 10 hits gains one teleport charge, up to 3 charges total
+					With any charges press <right> to fire out a lightning portal, if it hits an enemy you'll be teleported to it's location, releasing a lightning explosion and consuming a charge
+					Holding UP while pressing <right> will make you switch places with the enemy when the portal hits, also consuming a charge
+					''' */
+			}
+
+			TrafficCone: {
+				// DisplayName: Traffic Cone
+				// Tooltip: "'Reject humanity, become cone'"
+			}
 		}
 
 		NPCs: {
@@ -4633,6 +4648,12 @@ Mods: {
 			VoidProj.DisplayName: 巨型虚空
 			// VoidProj2.DisplayName: Void Proj2
 			VoidSuitcaseProj.DisplayName: 狡猾的虚空手提箱
+			// SolarSpinProj2.DisplayName: Blazing Star
+			// TeleportBladeAura.DisplayName: Lightning Blade
+			// TeleportSparkProj.DisplayName: Lightning Portal
+			// TeleportSparkProj2.DisplayName: Lightning Spark
+			// TeleportSparkProj3.DisplayName: Lightning Explosion
+			// TeleportBlade2Aura.DisplayName: Teleport Blade2 Aura
 		}
 
 		Tiles: {

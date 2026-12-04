@@ -67,7 +67,6 @@ namespace StormDiversMod.Items.Weapons
         }
         public override bool CanUseItem(Player player)
         {
-
             if (player.altFunctionUse == 2) //gun
             {
                 //Item.DamageType = DamageClass.Ranged;

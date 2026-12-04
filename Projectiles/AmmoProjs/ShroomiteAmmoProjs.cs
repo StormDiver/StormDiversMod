@@ -72,7 +72,6 @@ namespace StormDiversMod.Projectiles.AmmoProjs
                 {
                     float X = Projectile.Center.X - Projectile.velocity.X / 10f * (float)i;
                     float Y = Projectile.Center.Y - Projectile.velocity.Y / 10f * (float)i;
-                  
 
                     int dust = Dust.NewDust(new Vector2(X, Y), 0, 0, 206, 0, 0, 100, default, 1f);
                     Main.dust[dust].position.X = X;

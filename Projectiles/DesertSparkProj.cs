@@ -12,11 +12,8 @@ using Terraria.Utilities;
 
 namespace StormDiversMod.Projectiles
 {
-
-
 	public class DesertSparkProj : ModProjectile
 	{
-
 		public override void SetStaticDefaults()
 		{
 			//DisplayName.SetDefault("Desert Spark");

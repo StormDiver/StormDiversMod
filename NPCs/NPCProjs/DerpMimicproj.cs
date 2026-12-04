@@ -25,7 +25,6 @@ namespace StormDiversMod.NPCs.NPCProjs
             Projectile.width = 60;
             Projectile.height = 60;
 
-                        
             Projectile.friendly = false;
             Projectile.hostile = true;
             
@@ -64,7 +63,6 @@ namespace StormDiversMod.NPCs.NPCProjs
             {
                 Projectile.velocity.X *= 1.04f;
                 Projectile.velocity.Y *= 1.04f;
-
             }
 
             Dust dust;
@@ -128,7 +126,6 @@ namespace StormDiversMod.NPCs.NPCProjs
         }
         public override Color? GetAlpha(Color lightColor)
         {
-
             Color color = Color.DarkSlateGray;
             color.A = 255;
             return color;

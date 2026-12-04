@@ -38,7 +38,6 @@ namespace StormDiversMod.NPCs.NPCProjs
         }
         public override bool? CanDamage() => false;
 
-       
         int rotate;
         public override void AI()
         {
@@ -47,36 +46,26 @@ namespace StormDiversMod.NPCs.NPCProjs
             rotate += 1;
             Projectile.rotation = rotate * 0.1f;
 
-
             Projectile.ai[0]++;
             if (Main.rand.Next(7) == 0)     //this defines how many dust to spawn
             {
-
                 var dust2 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 6);
                 //int dust2 = Dust.NewDust(new Vector2(Projectile.Center.X, Projectile.Center.Y), Projectile.width, Projectile.height, 72, Projectile.velocity.X, Projectile.velocity.Y, 130, default, 1.5f);
                 dust2.noGravity = true;
                 dust2.scale = 1.5f;
                 dust2.velocity *= 2;
-
             }
             if (Main.rand.Next(3) == 0)
             {
-    
                 int dust2 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 0, Projectile.velocity.X, Projectile.velocity.Y, 0, default, 0.5f);
             }
-
             if (Projectile.ai[0] == 60)
             {
-               
-               
                 SoundEngine.PlaySound(SoundID.Item20, Projectile.Center);
                 for (int i = 0; i < 10; i++)
                 {
-
-                    
                     var dust3 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 6, Projectile.velocity.X, Projectile.velocity.Y, 130, default, 0.5f);
                     var dust4 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 0, Projectile.velocity.X, Projectile.velocity.Y, 130, default, 0.5f);
-
                 }
                 for (int i = 0; i < 1; i++)
                 {
@@ -89,23 +78,14 @@ namespace StormDiversMod.NPCs.NPCProjs
 
                         Projectile.Kill();
                     }
-
                 }
-
-            }
-            
-           
+            }  
         }
-    
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            
-
             for (int i = 0; i < 10; i++)
-            {
-
-                 
+            {        
                 var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 27);
                 dust.noGravity = true;
             }

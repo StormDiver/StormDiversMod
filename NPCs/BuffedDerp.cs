@@ -31,17 +31,16 @@ namespace StormDiversMod.NPCs
                     npc.knockBackResist = 0.1f;
                 }
             }
-            if (npc.type == NPCID.Derpling)
+            /*if (npc.type == NPCID.Derpling)
             {
                 NPCID.Sets.ShimmerTransformToNPC[npc.type] = ModContent.NPCType<DerpMimic>();
-            }
+            }*/
         }
         int shoottime = 0;
         //private float rotation;
         //private float scale;
         public override void AI(NPC npc)
         {
-           
             if (!GetInstance<ConfigurationsGlobal>().PreventBuffedDerps)
             {
                 if (npc.type == NPCID.Derpling && NPC.downedPlantBoss)
@@ -109,6 +108,40 @@ namespace StormDiversMod.NPCs
                     {
                         shoottime = 45;
 
+                    }
+                }
+            }
+            if (npc.type == NPCID.Derpling)
+            {
+                foreach (var p in Main.ActiveProjectiles) //New summoning method
+                {
+                    if (p.type is ProjectileID.VilePowder or ProjectileID.ViciousPowder && Vector2.Distance(p.Center, npc.Center) < 30)
+                    {
+                        if (NPC.CountNPCS(ModContent.NPCType<DerpMimic>()) < 1)
+                        {
+                            if (Main.netMode != NetmodeID.MultiplayerClient)
+                            {
+                                NPC.NewNPC(npc.GetSource_FromAI(), (int)Math.Round(npc.Center.X), (int)Math.Round(npc.Center.Y), ModContent.NPCType<DerpMimic>());
+                                for (int i = 0; i < 2; i++)
+                                {
+                                    int goreIndex = Gore.NewGore(npc.GetSource_Death(), new Vector2(npc.position.X + (float)(npc.width / 2) - 24f, npc.position.Y + (float)(npc.height / 2) - 24f), default(Vector2), Main.rand.Next(61, 64), 1f);
+                                    Main.gore[goreIndex].velocity.X = Main.gore[goreIndex].velocity.X + 1f;
+                                    Main.gore[goreIndex].velocity.Y = Main.gore[goreIndex].velocity.Y + 1f;
+                                    goreIndex = Gore.NewGore(npc.GetSource_Death(), new Vector2(npc.position.X + (float)(npc.width / 2) - 24f, npc.position.Y + (float)(npc.height / 2) - 24f), default(Vector2), Main.rand.Next(61, 64), 1f);
+                                    Main.gore[goreIndex].velocity.X = Main.gore[goreIndex].velocity.X - 1f;
+                                    Main.gore[goreIndex].velocity.Y = Main.gore[goreIndex].velocity.Y + 1f;
+                                    goreIndex = Gore.NewGore(npc.GetSource_Death(), new Vector2(npc.position.X + (float)(npc.width / 2) - 24f, npc.position.Y + (float)(npc.height / 2) - 24f), default(Vector2), Main.rand.Next(61, 64), 1f);
+                                    Main.gore[goreIndex].velocity.X = Main.gore[goreIndex].velocity.X + 1f;
+                                    Main.gore[goreIndex].velocity.Y = Main.gore[goreIndex].velocity.Y - 1f;
+                                    goreIndex = Gore.NewGore(npc.GetSource_Death(), new Vector2(npc.position.X + (float)(npc.width / 2) - 24f, npc.position.Y + (float)(npc.height / 2) - 24f), default(Vector2), Main.rand.Next(61, 64), 1f);
+                                    Main.gore[goreIndex].velocity.X = Main.gore[goreIndex].velocity.X - 1f;
+                                    Main.gore[goreIndex].velocity.Y = Main.gore[goreIndex].velocity.Y - 1f;
+                                }
+                                SoundEngine.PlaySound(SoundID.Item104 with { Volume = 2, Pitch = -0f}, npc.Center);
+
+                                npc.active = false;
+                            }
+                        }
                     }
                 }
             }

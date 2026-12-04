@@ -14,7 +14,6 @@ using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 
 namespace StormDiversMod.NPCs
-
 {
     public class FrozenSoul : ModNPC
     {
@@ -87,6 +86,7 @@ namespace StormDiversMod.NPCs
             }
 
         }
+
         int shoottime = 0;
 
         bool shooting;

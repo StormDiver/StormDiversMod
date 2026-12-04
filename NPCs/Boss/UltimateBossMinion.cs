@@ -108,6 +108,40 @@ namespace StormDiversMod.NPCs.Boss
                 Main.dust[dust2].noGravity = true;
             }
         }
+        //===============AI fields================
+        //NPC.ai[0] = Shootime
+        //NPC.ai[1] = X postion
+        //NPC.ai[2] = Y postion
+        //NPC.localAI[1] = Rotation
+        //NPC.LocalAI[2] = Time until attacks
+
+        //========================================
+        int ShootTimer
+        {
+            get => (int)NPC.ai[0];
+            set => NPC.ai[0] = value;
+        }
+        float PositionX
+        {
+            get => NPC.ai[1];
+            set => NPC.ai[1] = value;
+        }
+        float PositionY
+        {
+            get => NPC.ai[2];
+            set => NPC.ai[2] = value;
+        }
+        int Rotation
+        {
+            get => (int)NPC.localAI[1];
+            set => NPC.localAI[1] = value;
+        }
+        float AttackTimer
+        {
+            get => NPC.localAI[2];
+            set => NPC.localAI[2] = value;
+        }
+       
         int projdamage;
         float projvelocity;
         int projcount;
@@ -180,15 +214,6 @@ namespace StormDiversMod.NPCs.Boss
                 return;
             }
             
-            //===============AI fields================
-            //NPC.ai[0] = Shootime
-            //NPC.ai[1] = X postion
-            //NPC.ai[2] = Y postion
-            //NPC.localAI[1] = Rotation
-            //NPC.LocalAI[2] = Time until attacks
-
-            //========================================
-
             NPC.noTileCollide = true;
             /*if (NPC.target < 0 || NPC.target == 255 || Main.player[NPC.target].dead || !Main.player[NPC.target].active)
             {
@@ -209,12 +234,12 @@ namespace StormDiversMod.NPCs.Boss
                     fastshoot = false;
 
                 if (!canshoot) //rotation //when charging attack no rotation
-                    NPC.localAI[1] = NPC.localAI[1];
+                    Rotation = Rotation;
 
                 else if (fastshoot) //Shooting fast rotate anticlock
-                    NPC.localAI[1] -= projcount;
+                    Rotation -= projcount;
                 else //else clockwise
-                    NPC.localAI[1] += projcount * 2;
+                    Rotation += projcount * 2;
 
                 player = Main.player[target.target];
 
@@ -222,15 +247,15 @@ namespace StormDiversMod.NPCs.Boss
             //Movement
             if (Main.netMode != NetmodeID.MultiplayerClient)
             {
-                double deg = (NPC.localAI[1]);
+                double deg = (Rotation);
                 double rad = deg * (Math.PI / 180);
                 double dist = 100; //Distance away from the npc
 
                 //position
-                NPC.ai[1] = (int)(Math.Cos(rad) * dist); //X pos
-                NPC.ai[2] = (int)(Math.Sin(rad) * dist); //Y pos
+                PositionX = (int)(Math.Cos(rad) * dist); //X pos
+                PositionY = (int)(Math.Sin(rad) * dist); //Y pos
 
-                Vector2 idlePosition = target.Center + new Vector2(NPC.ai[1], NPC.ai[2]);
+                Vector2 idlePosition = target.Center + new Vector2(PositionX, PositionY);
                 Vector2 vectorToIdlePosition = idlePosition - NPC.Center;
                 if (movespeed < 50)
                 {
@@ -239,7 +264,7 @@ namespace StormDiversMod.NPCs.Boss
                 NPC.rotation = (target.Center - NPC.Center).ToRotation();
 
                 Vector2 moveTo = target.Center;
-                Vector2 move = moveTo - NPC.Center + new Vector2(NPC.ai[1], NPC.ai[2]); //Postion around player
+                Vector2 move = moveTo - NPC.Center + new Vector2(PositionX, PositionY); //Postion around player
                 float magnitude = (float)Math.Sqrt(move.X * move.X + move.Y * move.Y);
                 if (magnitude > movespeed)
                 {
@@ -321,11 +346,9 @@ namespace StormDiversMod.NPCs.Boss
             {
                 NPC.position = target.Center;
             }
-            NPC.localAI[2]++;
-            if (NPC.localAI[2] >= 180 && !player.dead)
+            AttackTimer++;
+            if (AttackTimer >= 180 && !player.dead)
             {
-                NPC.localAI[0]++;
-
                 if (fastshoot) //fast shooting
                 {
                     shootspeed = 6;
@@ -336,13 +359,13 @@ namespace StormDiversMod.NPCs.Boss
                 }
                 if (canshoot)
                 {
-                    NPC.ai[0]++;//Shoot time
+                    ShootTimer++;//Shoot time
                 }
                 else
                 {
-                    NPC.ai[0] = 0;
+                    ShootTimer = 0;
                 }
-                if (NPC.ai[0] >= shootspeed && canshoot && target != null)
+                if (ShootTimer >= shootspeed && canshoot && target != null)
                 {
 
                     for (int j = 0; j < 5; j++)
@@ -385,7 +408,7 @@ namespace StormDiversMod.NPCs.Boss
                         SoundEngine.PlaySound(SoundID.Item42 with { Volume = 1f, MaxInstances = -1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, NPC.Center);
 
                     }
-                    NPC.ai[0] = 0;
+                    ShootTimer = 0;
                 }
 
             }

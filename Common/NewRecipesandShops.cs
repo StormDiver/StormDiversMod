@@ -489,7 +489,7 @@ namespace StormDiversMod.Common
             {
                 shop.Add(ModContent.ItemType<Aircan>());
                 shop.Add(ModContent.ItemType<Oilcan>());
-
+                shop.Add(ModContent.ItemType<TrafficCone>(), Condition.NightOrEclipse);
                 shop.Add(ItemID.CombatWrench);
             }
 

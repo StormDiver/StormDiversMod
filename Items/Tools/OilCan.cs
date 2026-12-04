@@ -178,7 +178,7 @@ namespace StormDiversMod.Items.Tools
         {
             Item.width = 40;
             Item.height = 22;
-            Item.maxStack = 9999;
+            Item.maxStack = 1;
             Item.consumable = false;
             Item.value = Item.buyPrice(0, 10, 0, 0);
             Item.rare = ItemRarityID.Green;

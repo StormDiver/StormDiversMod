@@ -57,9 +57,7 @@ namespace StormDiversMod.Projectiles.ToolsProjs
                 //var dust2 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 109, 0f, 0f, 150);
 
                 //dust2.noGravity = true;
-
             }
-           
             for (int i = 0; i < 200; i++)//for applying oil to enemies
             {
                 NPC target = Main.npc[i];
@@ -72,7 +70,6 @@ namespace StormDiversMod.Projectiles.ToolsProjs
                     Projectile.Kill();
                 }
             }
-
             return;
         }
         

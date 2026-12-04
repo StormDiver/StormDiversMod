@@ -174,6 +174,8 @@ namespace StormDiversMod.Items.BossTrophy
         {
 			//expert
 			itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Accessory.StormCoil>(), 1));
+			itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<TeleportBlade>(), 1));
+
 			//weapons
 
 			/*IItemDropRule[] stormLauncherAmmo = new IItemDropRule[] {
@@ -188,8 +190,8 @@ namespace StormDiversMod.Items.BossTrophy
 				ItemDropRule.Common(ModContent.ItemType<StormSentryStaff>(), 1),
 				};
 			itemLoot.Add(new OneFromRulesRule(1, stormdrops));*/
-
-			itemLoot.Add(ItemDropRule.OneFromOptions(1, ItemType<StormKnife>(), ItemType<StormLauncher>(), ItemType<StormStaff>(), ItemType<StormSentryStaff>()));
+			//itemLoot.Add(ItemDropRule.FewFromOptions(2, 1, ItemType<StormKnife>(), ItemType<StormLauncher>(), ItemType<StormStaff>(), ItemType<StormSentryStaff>(), ItemType<TeleportBlade>())); //Drop 2 weapons each
+            itemLoot.Add(ItemDropRule.OneFromOptions(1, ItemType<StormKnife>(), ItemType<StormLauncher>(), ItemType<StormStaff>(), ItemType<StormSentryStaff>()));
 			itemLoot.Add(ItemDropRule.Common(ItemID.RocketI, 1, 150, 200));
 			//bonus weapon
 			itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<VortexiaWeapon>(), 10));

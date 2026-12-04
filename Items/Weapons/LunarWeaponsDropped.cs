@@ -28,7 +28,6 @@ namespace StormDiversMod.Items.Weapons
         }
         public override void SetDefaults()
         {
-           
             Item.damage = 80;
             Item.DamageType = DamageClass.Melee;
             Item.width = 30;
@@ -40,12 +39,11 @@ namespace StormDiversMod.Items.Weapons
             Item.knockBack = 2;
             Item.value = Item.sellPrice(0, 10, 0, 0);
             Item.rare = ItemRarityID.Red;
-            Item.shootSpeed = 17f;
+            Item.shootSpeed = 20f;
             Item.shoot = ModContent.ProjectileType<Projectiles.SelenianBladeProj>();
             Item.UseSound = SoundID.Item7;
             Item.autoReuse = true;
             Item.noMelee = true;
-
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

@@ -1,15 +1,16 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using StormDiversMod.Assets.Achievements;
+using StormDiversMod.Buffs;
+using StormDiversMod.Common;
 using System;
 using System.Collections.Generic;
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using StormDiversMod.Common;
-using Microsoft.Xna.Framework.Graphics;
-using StormDiversMod.Buffs;
-using static Terraria.ModLoader.ModContent;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+using static Terraria.ModLoader.ModContent;
 
 
 namespace StormDiversMod.Projectiles
@@ -39,7 +40,7 @@ namespace StormDiversMod.Projectiles
             Projectile.penetrate = 1;
             Projectile.extraUpdates = 1;
 
-            Projectile.light = 0.5f;
+            Projectile.light = 0.1f;
         }
         int hometime;
         bool homed;
@@ -122,7 +123,10 @@ namespace StormDiversMod.Projectiles
             }
             return true;
         }
-
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            
+        }
         public override void OnKill(int timeLeft)
         {
             if (Projectile.owner == Main.myPlayer)

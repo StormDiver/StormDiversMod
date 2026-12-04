@@ -1099,8 +1099,8 @@ namespace StormDiversMod.Common
                 else
                 {
                     modifiers.FinalDamage *= 2;
-
                 }
+                modifiers.FinalDamage *= projectile.GetGlobalProjectile<Common.SpinnerReflect>().bonusdmg;
             }
 
             if (player.GetModPlayer<EquipmentEffects>().aridBossAccess == true && aridCoreDebuff) //Ancient Emblem extra damage

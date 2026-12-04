@@ -117,11 +117,11 @@ namespace StormDiversMod.NPCs
             }
         }
 
-        int shootspeed = 0; // TIem between the 2 shots
+        int shootspeed = 0; // Time between the 2 shots
         int eyetime = 0; // Counts up to fire the Eyes
         bool halflife3 = false; //When below half health enter second phase
         int timetoshoot = 120; //How often bolts will fire, gets faster in phase 2
-        int timetoshootspeed = 10; //How rapid it fires
+        int timetoshootspeed = 10; //How rapidly it fires
         float movespeed = 8f; //Speed of the npc
         int clamteadmg = 100;
         

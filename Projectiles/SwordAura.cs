@@ -655,4 +655,64 @@ namespace StormDiversMod.Projectiles
             }
         }
     }
+    public class TeleportBladeAura : SwordAura
+    {
+        public override void AuraDefaults()
+        {
+            scaleIncrease = 0.33f;
+            frontColor = Color.LightSeaGreen;
+            middleColor = Color.Turquoise;
+            backColor = Color.Aquamarine;
+        }
+        int hits;
+        public override bool? CanDamage()
+        {
+            if (hits < 3)
+                return true;
+            else
+                return false;
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            var player = Main.player[Projectile.owner];
+            if (target.lifeMax > 5 && !target.friendly)
+            {
+                for (int i = 0; i < 15; i++)
+                {
+                    var dust = Dust.NewDustDirect(target.Center, 0, 0, 226);
+                    dust.scale = 0.75f;
+                    dust.velocity *= 1.5f;
+                    dust.noGravity = true;
+                }
+            }
+            /*ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.SilverBulletSparkle, new ParticleOrchestraSettings
+            {
+                PositionInWorld = new Vector2(target.Center.X + Main.rand.Next(-target.width / 3, target.width / 3), target.Center.Y + Main.rand.Next(-target.height / 3, target.height / 3)),
+            }, player.whoAmI);*/
+
+            //Projectile.damage = (Projectile.damage * 9) / 10;
+            hits++;
+        }
+        public override void AI()
+        {
+        }
+        public override void EmitEnchantmentVisualsAt(Vector2 boxPosition, int boxWidth, int boxHeight) //dust effects
+        {
+            float dustRotation = Projectile.rotation + Main.rand.NextFloatDirection() * MathHelper.PiOver2 * 0.7f;
+            Vector2 dustPosition = Projectile.Center + dustRotation.ToRotationVector2() * 84f * Projectile.scale;
+            Vector2 dustVelocity = (dustRotation + Projectile.ai[0] * MathHelper.PiOver2).ToRotationVector2();
+            if (Main.rand.Next(3) == 0) //inside
+            {
+                Dust dust1 = Dust.NewDustPerfect(Projectile.Center + dustRotation.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), 226, dustVelocity * 2f, 100, Color.White, 0.8f);
+                //dust1.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
+                dust1.noGravity = true;
+            }
+
+            if (Main.rand.Next(1) == 0) //around edge
+            {
+                Dust dust2 = Dust.NewDustPerfect(dustPosition, 229, dustVelocity * 2f, 100, Color.White, 0.8f * Projectile.Opacity);
+                dust2.noGravity = true;
+            }
+        }
+    }
 }

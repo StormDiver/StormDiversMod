@@ -48,20 +48,24 @@ namespace StormDiversMod.Projectiles
         int stilltime;
         Vector2 dustposition;
         double degrees;
+        double dist = 16;
         public override void AI()
         {
             Projectile.width = 26;
             Projectile.height = 26;
             Projectile.ai[2]++;
-            if (Projectile.ai[2] >= 3) //delay dust
+            if (Projectile.ai[2] >= 3 && !stillspin) //delay dust
             {
                 degrees += 20 * Projectile.direction; //The degrees
                 for (int i = 0; i < 2; i++)
                 {
                     double rad = degrees * (Math.PI / 180); //Convert degrees to radians
-                    double dist = 16; //Distance away from the player
+                    if (stillspin)
+                        dist = 24; //Distance away from the projectile center
+                    else
+                        dist = 16;
 
-                    dustposition.X = Projectile.Center.X - (int)(Math.Cos(rad) * dist);
+                        dustposition.X = Projectile.Center.X - (int)(Math.Cos(rad) * dist);
                     dustposition.Y = Projectile.Center.Y - (int)(Math.Sin(rad) * dist);
 
                     for (int j = 0; j < 7; j++)
@@ -77,6 +81,16 @@ namespace StormDiversMod.Projectiles
                         Main.dust[dust].velocity *= 0.2f;
                     }
                     degrees += 180; //for dust on other side
+                }
+            }
+            if (stillspin) //different dust effect for spinning in place
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    Vector2 dustspeed = new Vector2(0, 4f).RotatedByRandom(MathHelper.ToRadians(360));
+                    int dust = Dust.NewDust(new Vector2(Projectile.Center.X - 3, Projectile.Center.Y - 3), 1, 1, 174, dustspeed.X, dustspeed.Y, 100, default, 1f);
+
+                    Main.dust[dust].noGravity = true;
                 }
             }
            /* int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 6);  //this is the dust that this projectile will spawn
@@ -95,11 +109,19 @@ namespace StormDiversMod.Projectiles
                 stillspin = false;
             }
         }
+        public override void ModifyDamageHitbox(ref Rectangle hitbox) //expands the hurt box, but hitbox size remains the same
+        {
+            if (stillspin)
+            {
+                hitbox.Width = Projectile.width + 16;
+                hitbox.Height = Projectile.height + 16;
+                hitbox.X -= (hitbox.Width - Projectile.width) / 2;
+                hitbox.Y -= (hitbox.Height - Projectile.height) / 2;
+            }
+        }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-
-
             //Main.PlaySound(SoundID.NPCHit, (int)Projectile.position.X, (int)Projectile.position.Y, 2);
             Player player = Main.player[Projectile.owner];
 
@@ -158,16 +180,23 @@ namespace StormDiversMod.Projectiles
                 Main.EntitySpriteDraw(texture, drawPos, null, color, Projectile.oldRot[k], drawOrigin, Projectile.scale, SpriteEffects.None, 0);
             }
 
+            if (stillspin) //effect when spinning in place
+            {
+                Main.instance.LoadProjectile(Projectile.type);
+                //lightColor.A = 200;
+
+                Vector2 drawPos = Projectile.Center + new Vector2(0, 0) - Main.screenPosition;
+                Color color = Color.White * 0.33f;
+                Main.EntitySpriteDraw(texture, drawPos, null, color, Projectile.rotation, drawOrigin, Projectile.scale * 1.25f, SpriteEffects.None, 0);
+            }
             return true;
 
         }
         public override Color? GetAlpha(Color lightColor)
         {
-
             Color color = Color.White;
             color.A = 75;
             return color;
-
         }
     }
     

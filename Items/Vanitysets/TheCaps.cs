@@ -81,4 +81,26 @@ namespace StormDiversMod.Items.Vanitysets
           .Register();
         }
     }
+    [AutoloadEquip(EquipType.Head)]
+    public class TrafficCone : ModItem
+    {
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            //DisplayName.SetDefault("Traffic Cone");
+            //Tooltip.SetDefault("'Reject Humantiy, become cone'");
+            Item.ResearchUnlockCount = 1;
+            ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = false;
+            ArmorIDs.Head.Sets.DrawHead[Item.headSlot] = true;
+        } 
+        public override void SetDefaults()
+        {
+            Item.DefaultToPlaceableTile(ModContent.TileType<Items.Furniture.TrafficConeTile>());
+            Item.width = 18;
+            Item.height = 18;
+            Item.value = Item.buyPrice(0, 0, 0, 50);
+            Item.rare = ItemRarityID.Blue;
+            Item.vanity = true;
+        }
+    }
 } 

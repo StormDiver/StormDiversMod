@@ -199,8 +199,6 @@ namespace StormDiversMod.NPCs
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
             
-               
-            
         }
         public override void HitEffect(NPC.HitInfo hit)
         {

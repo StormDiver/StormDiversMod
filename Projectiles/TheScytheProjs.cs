@@ -45,13 +45,14 @@ namespace StormDiversMod.Projectiles
             Projectile.timeLeft = 9999999;
         }
         bool parry;
-        int parrytime = 90;
+        int parrytime;
         int parrycooldown = 90;
 
         float knockbackamount;
         public override void OnSpawn(IEntitySource source)
         {
             knockbackamount = Projectile.knockBack * 0.75f;
+            parrytime = parrycooldown;
         }
         public override void AI()
         {           
