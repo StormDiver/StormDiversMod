@@ -4158,18 +4158,18 @@ Mods: {
 			}
 
 			TeleportBlade: {
-				// DisplayName: Lightning Blade
+				DisplayName: 闪电之刃
 				/* Tooltip:
 					'''
 					<left> to attack enemies, every 10 hits gains one teleport charge, up to 3 charges total
-					With any charges press <right> to fire out a lightning portal, if it hits an enemy you'll be teleported to it's location, releasing a lightning explosion and consuming a charge
-					Holding UP while pressing <right> will make you switch places with the enemy when the portal hits, also consuming a charge
+					With any charges press <right> to fire out a lightning portal which teleports you to any enemy hit by it, releasing a lightning explosion and consuming a charge
+					Holding UP while pressing <right> will make you switch places with the enemy hit, also consuming a charge
 					''' */
 			}
 
 			TrafficCone: {
-				// DisplayName: Traffic Cone
-				// Tooltip: "'Reject humanity, become cone'"
+				DisplayName: 交通锥
+				Tooltip: "'拒绝人性，化身为锥体'"
 			}
 		}
 
@@ -4648,12 +4648,11 @@ Mods: {
 			VoidProj.DisplayName: 巨型虚空
 			// VoidProj2.DisplayName: Void Proj2
 			VoidSuitcaseProj.DisplayName: 狡猾的虚空手提箱
-			// SolarSpinProj2.DisplayName: Blazing Star
-			// TeleportBladeAura.DisplayName: Lightning Blade
-			// TeleportSparkProj.DisplayName: Lightning Portal
-			// TeleportSparkProj2.DisplayName: Lightning Spark
-			// TeleportSparkProj3.DisplayName: Lightning Explosion
-			// TeleportBlade2Aura.DisplayName: Teleport Blade2 Aura
+			SolarSpinProj2.DisplayName: 炽星
+			TeleportBladeAura.DisplayName: 闪电之刃
+			TeleportSparkProj.DisplayName: 闪电传送门
+			TeleportSparkProj2.DisplayName: 闪电火花
+			TeleportSparkProj3.DisplayName: 闪电爆炸
 		}
 
 		Tiles: {

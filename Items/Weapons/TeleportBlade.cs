@@ -17,7 +17,7 @@ namespace StormDiversMod.Items.Weapons
         public override void SetStaticDefaults()
         {
             //DisplayName.SetDefault("Teleport Sword");
-            //Tooltip.SetDefault("Can switch places with an enemy, or teleports to enemy casuing explosion");
+            //Tooltip.SetDefault("Can switch places with an enemy, or teleports to enemy causing explosion");
             Item.ResearchUnlockCount = -1;
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Item.type] = true;
             HeldItemLayer.RegisterData(Item.type, new DrawLayerData()
@@ -55,7 +55,6 @@ namespace StormDiversMod.Items.Weapons
                 Item.SetNameOverride("Lightning Blade - " + player.GetModPlayer<TeleportBladeEffect>().Charges + " Charges");
             else
                 Item.SetNameOverride("Lightning Blade - " + player.GetModPlayer<TeleportBladeEffect>().Charges + " Charge");
-
         }
         int chargeYpos = 0;
         public override void HoldItem(Player player)
@@ -111,7 +110,6 @@ namespace StormDiversMod.Items.Weapons
             }
         }
         double degrees;
-
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             if (player.controlUp) //Swap instead of teleport
@@ -125,7 +123,6 @@ namespace StormDiversMod.Items.Weapons
                 {
                     Projectile.NewProjectile(source, new Vector2(position.X, position.Y), new Vector2(velocity.X, velocity.Y), type, damage, knockback, player.whoAmI, 0, 0, leftorright);
                     SoundEngine.PlaySound(SoundID.Item20 with { Volume = 2f, Pitch = (0.25f - (leftorright / 2)) }, player.Center);
-
                     //player.GetModPlayer<TeleportBladeEffect>().Charges--;
                 }
             }
@@ -147,14 +144,6 @@ namespace StormDiversMod.Items.Weapons
             }
             return false;
         }
-        /*public override void AddRecipes()
-        {
-            CreateRecipe()
-           .AddIngredient(ItemID.HallowedBar, 15)
-           .AddIngredient(ItemID.ChlorophyteBar, 15)
-           .AddTile(TileID.MythrilAnvil)
-           .Register();
-        }*/
         public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
         {
             Texture2D texture = (Texture2D)Mod.Assets.Request<Texture2D>("Items/Weapons/TeleportBlade_Glow");
@@ -163,7 +152,6 @@ namespace StormDiversMod.Items.Weapons
                 new Rectangle(0, 0, texture.Width, texture.Height), Color.White, rotation, texture.Size() * 0.5f, scale, SpriteEffects.None, 0f);
         }
     }
-    
     //_______________________________________________________________________________________________________________
     public class TeleportBladeEffect : ModPlayer
     {

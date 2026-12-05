@@ -4175,8 +4175,8 @@ Mods: {
 				Tooltip:
 					'''
 					<left> to attack enemies, every 10 hits gains one teleport charge, up to 3 charges total
-					With any charges press <right> to fire out a lightning portal, if it hits an enemy you'll be teleported to it's location, releasing a lightning explosion and consuming a charge
-					Holding UP while pressing <right> will make you switch places with the enemy when the portal hits, also consuming a charge
+					With any charges press <right> to fire out a lightning portal which teleports you to any enemy hit by it, releasing a lightning explosion and consuming a charge
+					Holding UP while pressing <right> will make you switch places with the enemy hit, also consuming a charge
 					'''
 			}
 
@@ -4666,7 +4666,6 @@ Mods: {
 			TeleportSparkProj.DisplayName: Lightning Portal
 			TeleportSparkProj2.DisplayName: Lightning Spark
 			TeleportSparkProj3.DisplayName: Lightning Explosion
-			TeleportBlade2Aura.DisplayName: Teleport Blade2 Aura
 		}
 
 		Tiles: {

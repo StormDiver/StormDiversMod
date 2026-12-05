@@ -90,7 +90,7 @@ namespace StormDiversMod.Projectiles
 				}
 			}
 			//LocalAI 0  = orbit position
-			//LocalAI 1 = one frame used to get statrting position
+			//LocalAI 1 = one frame used to get starting position
 
 			//Ai 0 = What mode proj is in
 			//Ai 1 = Shoottime
@@ -231,6 +231,17 @@ namespace StormDiversMod.Projectiles
 						Vector2 perturbedSpeed = new Vector2(velocity.X, velocity.Y).RotatedByRandom(MathHelper.ToRadians(0));
 						if (Projectile.ai[1] > 30)
 						{
+							for (int j = 0; j < 30; j++)
+							{
+								int dust2 = Dust.NewDust(new Vector2(Projectile.Center.X - 16, Projectile.Center.Y - 16), 32, 32, 226, 0, 0, 130, default, 1f);
+								Main.dust[dust2].noGravity = true;
+								Main.dust[dust2].velocity *= 2f;
+							}
+
+							Dust dust;
+							dust = Terraria.Dust.NewDustPerfect(Projectile.Center, 111, new Vector2(0f, 0f), 0, new Color(255, 255, 255), 2.5f);
+							dust.noGravity = true;
+
 							//Projectile.NewProjectile(Projectile.Center.X, Projectile.Top.Y + 14, perturbedSpeed.X, perturbedSpeed.Y, mod.ProjectileType("MagmaSentryProj2"), Projectile.damage, Projectile.knockBack, Main.myPlayer, 0f, 0f);
 							SoundEngine.PlaySound(SoundID.Item122 with { Volume = 0.4f, Pitch = 0.5f }, Projectile.Center);
 

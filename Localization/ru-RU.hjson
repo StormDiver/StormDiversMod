@@ -4173,18 +4173,18 @@ Mods: {
 			}
 
 			TeleportBlade: {
-				// DisplayName: Lightning Blade
-				/* Tooltip:
+				DisplayName: Молниеносный клинок
+				Tooltip:
 					'''
-					<left> to attack enemies, every 10 hits gains one teleport charge, up to 3 charges total
-					With any charges press <right> to fire out a lightning portal, if it hits an enemy you'll be teleported to it's location, releasing a lightning explosion and consuming a charge
-					Holding UP while pressing <right> will make you switch places with the enemy when the portal hits, also consuming a charge
-					''' */
+					<left> Для атаки врагов каждые 10 попаданий дают один заряд телепортации, всего до 3 зарядов.
+					При наличии любого заряда нажмите <right> Чтобы выпустить молниеносный портал, который телепортирует вас к любому пораженному врагу, вызывая молниеносный взрыв и расходуя заряд.
+					Удерживайте кнопку ВВЕРХ, одновременно нажимая <right> Это заставит вас поменяться местами с пораженным врагом, а также потратит заряд.
+					'''
 			}
 
 			TrafficCone: {
-				// DisplayName: Traffic Cone
-				// Tooltip: "'Reject humanity, become cone'"
+				DisplayName: Дорожный конус
+				Tooltip: "'Отвергнуть человечество, стать конусом'"
 			}
 		}
 
@@ -4663,12 +4663,11 @@ Mods: {
 			VoidProj.DisplayName: Giant Void
 			VoidProj2.DisplayName: Void Proj2
 			VoidSuitcaseProj.DisplayName: Cunning Void Suitcase
-			// SolarSpinProj2.DisplayName: Blazing Star
-			// TeleportBladeAura.DisplayName: Lightning Blade
-			// TeleportSparkProj.DisplayName: Lightning Portal
-			// TeleportSparkProj2.DisplayName: Lightning Spark
-			// TeleportSparkProj3.DisplayName: Lightning Explosion
-			// TeleportBlade2Aura.DisplayName: Teleport Blade2 Aura
+			SolarSpinProj2.DisplayName: Пылающая Звезда
+			TeleportBladeAura.DisplayName: Молниеносный клинок
+			TeleportSparkProj.DisplayName: Портал Молнии
+			TeleportSparkProj2.DisplayName: Искра молнии
+			TeleportSparkProj3.DisplayName: Взрыв молнии
 		}
 
 		Tiles: {

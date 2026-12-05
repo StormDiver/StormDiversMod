@@ -130,7 +130,7 @@ namespace StormDiversMod.Projectiles
 
             if ((!teleporttile.HasTile || !Main.tileSolid[teleporttile.TileType])) //Checks if target is in valid postion
             {
-                if (Vector2.Distance(player.Center, target.Center) <= warplimit)
+                if (Vector2.Distance(player.Center, target.Center) <= warplimit) //&& target.lifeMax > 5 && !target.friendly && target.type != NPCID.TargetDummy) //make it teleport to critters why not
                 {
                     if (TeleportType == 0) //only for left click function
                     {
@@ -157,7 +157,7 @@ namespace StormDiversMod.Projectiles
                     //Main.SetCameraLerp(0.001f, 30);//Have camera movement delay
                     Main.SetCameraLerp(0.1f, 0);//Smooth camera movement
 
-                    player.Center = target.Center; //teleport player
+                    player.Center = target.Center + new Vector2(0, 1); //teleport player (have to teleport slighly off center or sometimes the enemy pieces out
 
                     SoundEngine.PlaySound(SoundID.Item131, Projectile.Center);
                     float numberProjectiles = 12;
