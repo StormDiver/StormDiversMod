@@ -382,7 +382,7 @@ namespace StormDiversMod.Common
 
             }
             if (npc.type == NPCID.ToxicSludge)
-                npcLoot.Add(ItemDropRule.NormalvsExpert(ModContent.ItemType<SludgeLauncher>(), 40, 30));
+                npcLoot.Add(ItemDropRule.NormalvsExpert(ModContent.ItemType<SludgeLauncher>(), 30, 20));
 
             if (npc.type == NPCID.MossHornet)
                 PostMechDrop.OnSuccess(ItemDropRule.NormalvsExpert(ModContent.ItemType<MossStingerGun>(), 33, 25));

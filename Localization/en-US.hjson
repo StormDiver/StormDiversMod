@@ -1,4 +1,4 @@
-//Note for mod translators, I will not be adding anything else to this list that is missing, I did not want to create a localisation file in the first place but sadly I was forced to, so there is a lot of text in this mod not present in this file but rather hardcoded into the mod.
+//Note for mod translators a lot of text in this mod not present in this file but rather hardcoded into the mod and sadly will not be changed.
 Mods: {
 	StormDiversMod: {
 		"Keybinds.Armor Special Ability.DisplayName": Armor Special Ability
@@ -2983,7 +2983,7 @@ Mods: {
 				Tooltip:
 					'''
 					Summons a mini Temple Guardian to fight for you
-					The minion will fly around enemies and will shoot piercing lasers at them
+					The minion will fly around enemies and will shoot piercing lasers at them that ricochet once
 					'''
 			}
 

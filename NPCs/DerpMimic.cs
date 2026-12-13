@@ -547,7 +547,7 @@ namespace StormDiversMod.NPCs
 
             foreach (var p in Main.ActiveProjectiles) //Calm it with purifcation powder
             {
-                if (p.type == ProjectileID.PurificationPowder && Vector2.Distance(p.Center, NPC.Center) < 30)
+                if (p.type == ProjectileID.PurificationPowder && Vector2.Distance(p.Center, NPC.Center) < 30 && !teleporting)
                 {
                     if (PassiveTime >= passiveLimit)
                     SoundEngine.PlaySound(SoundID.Item104 with { Volume = 2, Pitch = -0f }, NPC.Center);

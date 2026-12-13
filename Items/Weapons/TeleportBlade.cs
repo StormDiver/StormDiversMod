@@ -34,15 +34,15 @@ namespace StormDiversMod.Items.Weapons
             Item.DamageType = DamageClass.Melee;
             Item.width = 30;
             Item.height = 30;
-            Item.useTime = 15;
-            Item.useAnimation = 15;
+            Item.useTime = 14;
+            Item.useAnimation = 14;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.value = Item.sellPrice(0, 6, 0, 0);
             Item.rare = ItemRarityID.Lime;
             Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
             Item.useTurn = false;
-            Item.knockBack = 2f;
+            Item.knockBack = 4f;
             Item.shoot = ModContent.ProjectileType<Projectiles.TeleportSparkProj>();
             Item.shootSpeed = 22f;
             Item.noMelee = true;
@@ -121,7 +121,7 @@ namespace StormDiversMod.Items.Weapons
             {
                 if (player.ownedProjectileCounts[Item.shoot] < 1 && player.GetModPlayer<TeleportBladeEffect>().Charges > 0)
                 {
-                    Projectile.NewProjectile(source, new Vector2(position.X, position.Y), new Vector2(velocity.X, velocity.Y), type, damage, knockback, player.whoAmI, 0, 0, leftorright);
+                    Projectile.NewProjectile(source, new Vector2(position.X, position.Y), new Vector2(velocity.X, velocity.Y), type, damage, 0, player.whoAmI, 0, 0, leftorright);
                     SoundEngine.PlaySound(SoundID.Item20 with { Volume = 2f, Pitch = (0.25f - (leftorright / 2)) }, player.Center);
                     //player.GetModPlayer<TeleportBladeEffect>().Charges--;
                 }
@@ -138,9 +138,9 @@ namespace StormDiversMod.Items.Weapons
 
                 position.X = player.Center.X - (int)(Math.Cos(rad) * dist);
                 position.Y = player.Center.Y - (int)(Math.Sin(rad) * dist);
-                Vector2 velocitynew = Vector2.Normalize(new Vector2(position.X, position.Y) - new Vector2(player.Center.X, player.Center.Y)) * 3;
+                Vector2 velocitynew = Vector2.Normalize(new Vector2(position.X, position.Y) - new Vector2(player.Center.X, player.Center.Y)) * 5;
                 if (Collision.CanHitLine(player.Center, 0, 0, position, 0, 0))
-                    Projectile.NewProjectile(source, new Vector2(position.X, position.Y), new Vector2(velocitynew.X, velocitynew.Y), ModContent.ProjectileType<Projectiles.TeleportSparkProj2>(), (int)(damage * 1), knockback, player.whoAmI);
+                    Projectile.NewProjectile(source, new Vector2(position.X, position.Y), new Vector2(velocitynew.X, velocitynew.Y), ModContent.ProjectileType<Projectiles.TeleportSparkProj2>(), (int)(damage * 1), knockback / 2, player.whoAmI);
             }
             return false;
         }

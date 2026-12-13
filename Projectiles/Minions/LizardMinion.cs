@@ -164,14 +164,11 @@ namespace StormDiversMod.Projectiles.Minions
 					targetCenter = npc.Center + new Vector2(xpos, ypos);
 					targetNPC = npc.Center + new Vector2(0, 0);
 
-
 					foundTarget = true;
 				}
 			}
 			if (!foundTarget)
 			{
-				
-
 				// This code is required either way, used for finding a target
 				for (int i = 0; i < Main.maxNPCs; i++)
 				{
@@ -199,10 +196,7 @@ namespace StormDiversMod.Projectiles.Minions
 					}
 				}
 			}
-
-
 			Projectile.friendly = foundTarget;
-
 
 			// Default movement parameters (here for attacking)
 			float speed = 15f;
@@ -226,11 +220,7 @@ namespace StormDiversMod.Projectiles.Minions
 					direction.Normalize();
 					direction *= speed;
 					Projectile.velocity = (Projectile.velocity * (inertia - 1) + direction) / inertia;
-
-					
-
 				}
-				
 				if (Projectile.ai[1] > 40 && Vector2.Distance(Projectile.Center, targetCenter) < 700f)
 				{
 					var dust2 = Dust.NewDustDirect(new Vector2(Projectile.Center.X - 2, Projectile.Center.Y - 2), 4, 4, 6, 0, 0);
@@ -241,7 +231,7 @@ namespace StormDiversMod.Projectiles.Minions
 				{
 					if (!Main.dedServ)
 					{
-						xpos = Main.rand.Next(-30, 30);
+						xpos = Main.rand.Next(-50, 50);
 						ypos = Main.rand.Next(-100, -75);
 						//Projectile.velocity *= 0.5f;
 						float projspeed = 18;
@@ -261,7 +251,6 @@ namespace StormDiversMod.Projectiles.Minions
 							Main.dust[dust2].noGravity = true;
 						}
 						Projectile.ai[1] = 0;
-
 					}
 				}
 			}
@@ -296,7 +285,6 @@ namespace StormDiversMod.Projectiles.Minions
 					Projectile.velocity.Y = -0.05f;
 				}
 			}
-
 
 			// So it will lean slightly towards the direction it's moving
 			Projectile.rotation = Projectile.velocity.X * 0.06f;
@@ -397,12 +385,11 @@ namespace StormDiversMod.Projectiles.Minions
 			Projectile.penetrate = 5;
 			Projectile.aiStyle = 0;
 
-			Projectile.timeLeft = 150;
+			Projectile.timeLeft = 75;
 			Projectile.usesLocalNPCImmunity = true;
 			Projectile.localNPCHitCooldown = 10;
 			Projectile.extraUpdates = 2;
 		}
-
 		public override void AI()
 		{
 			Projectile.rotation = (float)Math.Atan2((double)Projectile.velocity.Y, (double)Projectile.velocity.X) + 1.57f;
@@ -412,17 +399,13 @@ namespace StormDiversMod.Projectiles.Minions
 				float X = Projectile.Center.X - Projectile.velocity.X / 10f * (float)i;
 				float Y = Projectile.Center.Y - Projectile.velocity.Y / 10f * (float)i;
 
-
 				int dust = Dust.NewDust(new Vector2(X, Y), 1, 1, 170, 0, 0, 100, default, 1f);
 				Main.dust[dust].position.X = X;
 				Main.dust[dust].position.Y = Y;
 				Main.dust[dust].noGravity = true;
 				Main.dust[dust].velocity *= 0f;
-
 			}
 			//dust.noGravity = true;
-
-
 		}
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -430,39 +413,41 @@ namespace StormDiversMod.Projectiles.Minions
 			Projectile.damage = (Projectile.damage * 9) / 10;
 			for (int i = 0; i < 15; i++)
 			{
-
 				var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, 170, Projectile.velocity.X * 0.4f, Projectile.velocity.Y * 0.4f, 130, default, 1.2f);
 				dust.noGravity = true;
 			}
 		}
-
+		bool reflected;
 		public override bool OnTileCollide(Vector2 oldVelocity)
 		{
-			return true;
+			if (!reflected)
+			{
+				if (Projectile.velocity.X != oldVelocity.X)
+					Projectile.velocity.X = -oldVelocity.X * 0.66f;
+				if (Projectile.velocity.Y != oldVelocity.Y)
+					Projectile.velocity.Y = -oldVelocity.Y * 0.66f;
+				reflected = true;
+				return false;
+			}
+			else
+				return true;
 		}
 		public override void OnKill(int timeLeft)
 		{
-
 			for (int i = 0; i < 15; i++)
 			{
-
 				Dust dust;
 				// You need to set position depending on what you are doing. You may need to subtract width/2 and height/2 as well to center the spawn rectangle.
 				Vector2 position = Projectile.position;
 				dust = Main.dust[Terraria.Dust.NewDust(position, Projectile.width, Projectile.height, 170, 0f, 0f, 0, new Color(255, 255, 255), 1f)];
 				dust.noGravity = true;
-
-
 			}
-
 		}
 		public override Color? GetAlpha(Color lightColor)
 		{
-
 			Color color = Color.White;
 			color.A = 150;
 			return color;
 		}
 	}
-
 }

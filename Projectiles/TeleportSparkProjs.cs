@@ -130,7 +130,7 @@ namespace StormDiversMod.Projectiles
 
             if ((!teleporttile.HasTile || !Main.tileSolid[teleporttile.TileType])) //Checks if target is in valid postion
             {
-                if (Vector2.Distance(player.Center, target.Center) <= warplimit) //&& target.lifeMax > 5 && !target.friendly && target.type != NPCID.TargetDummy) //make it teleport to critters why not
+                if (Vector2.Distance(player.Center, target.Center) <= warplimit && target.lifeMax > 1) //&& target.lifeMax > 5 && !target.friendly && target.type != NPCID.TargetDummy) //make it teleport to critters why not
                 {
                     if (TeleportType == 0) //only for left click function
                     {
@@ -157,7 +157,7 @@ namespace StormDiversMod.Projectiles
                     //Main.SetCameraLerp(0.001f, 30);//Have camera movement delay
                     Main.SetCameraLerp(0.1f, 0);//Smooth camera movement
 
-                    player.Center = target.Center + new Vector2(0, 1); //teleport player (have to teleport slighly off center or sometimes the enemy pieces out
+                    player.Bottom = target.Bottom + new Vector2(0, 0); //teleport player, teleporting the bottom postion to the enemies' bottom position reduces chance of ending in tiles)
 
                     SoundEngine.PlaySound(SoundID.Item131, Projectile.Center);
                     float numberProjectiles = 12;
@@ -187,7 +187,7 @@ namespace StormDiversMod.Projectiles
                     else //right click swap positions for non-bosses
                     {
                         if (!target.boss && target.type != NPCID.TargetDummy)
-                            target.Center = player.oldPosition; //teleport enemy?
+                            target.Bottom = player.oldPosition + new Vector2(player.width / 2, player.height); //teleport enemy to players old location, bottom position matches player's old ground position
                         target.AddBuff(BuffID.Confused, 180);
                     }
                     
@@ -250,9 +250,7 @@ namespace StormDiversMod.Projectiles
 			return Color.White;
             else
                 return Color.Cyan;
-
         }
-
     }
     //_________________________________________________________________
     public class TeleportSparkProj2 : ModProjectile //Non-teleporting gravity obeying
@@ -270,12 +268,12 @@ namespace StormDiversMod.Projectiles
             Projectile.friendly = true;
             Projectile.penetrate = 1;
             Projectile.DamageType = DamageClass.Melee;
-            Projectile.timeLeft = 60;
+            Projectile.timeLeft = 90;
             Projectile.aiStyle = 14;
         }
         public override bool? CanDamage()
         {
-            if (Projectile.timeLeft > 50)
+            if (Projectile.timeLeft > 80)
                 return false;
             else
                 return true;
@@ -310,7 +308,6 @@ namespace StormDiversMod.Projectiles
                 Projectile.frameCounter = 0;
             }
         }
-
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
 
@@ -369,20 +366,20 @@ namespace StormDiversMod.Projectiles
             Projectile.knockBack = 0;
             Projectile.velocity.X = 0;
             Projectile.velocity.Y = 0;
+
             //increases size and keeps it in place
             Projectile.width += 8;
             Projectile.height += 8;
             Projectile.position.X -= 4f;
             Projectile.position.Y -= 4f;
-            Projectile.ai[0] += 8;
-            //Projectile.scale += 0.1f;
-            if (Projectile.ai[0] > 250)//kill when timer is reached
+
+            if (Projectile.width >= 256)//kill when size limit is reached
             {
                 Projectile.Kill();
             }
+
             Projectile.damage -= 4; //reduce damage over time
         }
-
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             if (target.knockBackResist > 0)
